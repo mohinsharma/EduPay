@@ -45,7 +45,7 @@ export const ReceiptModal = ({ receipt, isOpen, onClose }) => {
         style={{
           width: '100%',
           maxWidth: '680px',
-          background: '#07182D',
+          background: '#0A0A0A',
           border: '1px solid rgba(200, 166, 70, 0.4)',
           borderRadius: '16px',
           boxShadow: '0 25px 60px rgba(0,0,0,0.8), 0 0 40px rgba(200, 166, 70, 0.2)',
@@ -57,7 +57,7 @@ export const ReceiptModal = ({ receipt, isOpen, onClose }) => {
         {/* Modal Top Actions */}
         <div
           className="d-flex align-items-center justify-content-between p-3 px-4 border-bottom no-print"
-          style={{ background: '#0B2341', borderColor: 'rgba(200, 166, 70, 0.2)' }}
+          style={{ background: '#151515', borderColor: 'rgba(200, 166, 70, 0.2)' }}
         >
           <div className="d-flex align-items-center gap-2">
             <FileText size={20} color="#D8B75C" />
@@ -97,7 +97,7 @@ export const ReceiptModal = ({ receipt, isOpen, onClose }) => {
           className="receipt-printable p-4 p-md-5"
           style={{
             background: 'var(--surface-almond)',
-            color: '#07182D',
+            color: '#151515',
             position: 'relative',
             maxHeight: '80vh',
             overflowY: 'auto'
@@ -124,14 +124,14 @@ export const ReceiptModal = ({ receipt, isOpen, onClose }) => {
           </div>
 
           {/* Receipt Header */}
-          <div className="d-flex align-items-start justify-content-between border-bottom pb-4 mb-4" style={{ borderColor: 'rgba(11, 35, 65, 0.2)' }}>
+          <div className="d-flex align-items-start justify-content-between border-bottom pb-4 mb-4" style={{ borderColor: 'rgba(21, 21, 21, 0.15)' }}>
             <div className="d-flex align-items-center gap-3">
               <div
                 style={{
                   width: '52px',
                   height: '52px',
                   borderRadius: '10px',
-                  background: '#0B2341',
+                  background: '#151515',
                   border: '2px solid #C8A646',
                   display: 'flex',
                   alignItems: 'center',
@@ -145,7 +145,7 @@ export const ReceiptModal = ({ receipt, isOpen, onClose }) => {
                 E
               </div>
               <div>
-                <h4 style={{ fontFamily: 'var(--font-serif)', fontWeight: '700', margin: 0, color: '#0B2341', fontSize: '1.4rem' }}>
+                <h4 style={{ fontFamily: 'var(--font-serif)', fontWeight: '700', margin: 0, color: '#151515', fontSize: '1.4rem' }}>
                   APEX UNIVERSITY OF TECHNOLOGY
                 </h4>
                 <div style={{ fontSize: '0.78rem', color: '#4A5B6E', letterSpacing: '0.04em' }}>
@@ -175,7 +175,7 @@ export const ReceiptModal = ({ receipt, isOpen, onClose }) => {
                 <CheckCircle2 size={13} /> PAID & VERIFIED
               </div>
               <div style={{ fontSize: '0.75rem', color: '#4A5B6E', marginTop: '6px' }}>
-                Receipt No: <strong style={{ color: '#0B2341' }}>{receipt.receiptNo}</strong>
+                Receipt No: <strong style={{ color: '#151515' }}>{receipt.receiptNo}</strong>
               </div>
             </div>
           </div>
@@ -184,52 +184,52 @@ export const ReceiptModal = ({ receipt, isOpen, onClose }) => {
           <div className="row g-3 mb-4" style={{ fontSize: '0.86rem' }}>
             <div className="col-6 col-sm-3">
               <div style={{ color: '#6B7C93', fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Student Name</div>
-              <div style={{ fontWeight: '700', color: '#0B2341' }}>{receipt.studentName}</div>
+              <div style={{ fontWeight: '700', color: '#151515' }}>{receipt.studentName}</div>
             </div>
 
             <div className="col-6 col-sm-3">
               <div style={{ color: '#6B7C93', fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Roll Number</div>
-              <div style={{ fontWeight: '700', color: '#0B2341', fontFamily: 'var(--font-mono)' }}>{receipt.rollNo}</div>
+              <div style={{ fontWeight: '700', color: '#151515', fontFamily: 'var(--font-mono)' }}>{receipt.rollNo}</div>
             </div>
 
             <div className="col-6 col-sm-3">
               <div style={{ color: '#6B7C93', fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Course & Sem</div>
-              <div style={{ fontWeight: '700', color: '#0B2341' }}>{receipt.course}</div>
+              <div style={{ fontWeight: '700', color: '#151515' }}>{receipt.course}</div>
             </div>
 
             <div className="col-6 col-sm-3">
               <div style={{ color: '#6B7C93', fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Academic Year</div>
-              <div style={{ fontWeight: '700', color: '#0B2341' }}>2026-2027</div>
+              <div style={{ fontWeight: '700', color: '#151515' }}>2026-2027</div>
             </div>
 
             <div className="col-6 col-sm-3">
               <div style={{ color: '#6B7C93', fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Transaction ID</div>
-              <div style={{ fontWeight: '700', color: '#0B2341', fontFamily: 'var(--font-mono)' }}>{receipt.id}</div>
+              <div style={{ fontWeight: '700', color: '#151515', fontFamily: 'var(--font-mono)' }}>{receipt.id}</div>
             </div>
 
             <div className="col-6 col-sm-3">
               <div style={{ color: '#6B7C93', fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Payment Date</div>
-              <div style={{ fontWeight: '700', color: '#0B2341' }}>{receipt.paymentDate}</div>
+              <div style={{ fontWeight: '700', color: '#151515' }}>{receipt.paymentDate}</div>
             </div>
 
             <div className="col-6 col-sm-3">
               <div style={{ color: '#6B7C93', fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Payment Mode</div>
-              <div style={{ fontWeight: '700', color: '#0B2341' }}>{receipt.paymentMethod}</div>
+              <div style={{ fontWeight: '700', color: '#151515' }}>{receipt.paymentMethod}</div>
             </div>
 
             <div className="col-6 col-sm-3">
               <div style={{ color: '#6B7C93', fontSize: '0.74rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Reference / UTR</div>
-              <div style={{ fontWeight: '600', color: '#0B2341', fontSize: '0.78rem', wordBreak: 'break-all' }}>{receipt.referenceNo || 'EDUPAY/2026/TXN889'}</div>
+              <div style={{ fontWeight: '600', color: '#151515', fontSize: '0.78rem', wordBreak: 'break-all' }}>{receipt.referenceNo || 'EDUPAY/2026/TXN889'}</div>
             </div>
           </div>
 
           {/* Fee Itemization Table */}
           <div className="mb-4">
-            <div style={{ fontWeight: '700', fontSize: '0.86rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#0B2341', marginBottom: '8px' }}>
+            <div style={{ fontWeight: '700', fontSize: '0.86rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#151515', marginBottom: '8px' }}>
               Fee Itemization Breakdown
             </div>
-            <table className="table table-sm table-bordered" style={{ borderColor: 'rgba(11, 35, 65, 0.2)', fontSize: '0.86rem' }}>
-              <thead style={{ background: '#E6D3B3', color: '#0B2341' }}>
+            <table className="table table-sm table-bordered" style={{ borderColor: 'rgba(21, 21, 21, 0.15)', fontSize: '0.86rem' }}>
+              <thead style={{ background: '#E6D3B3', color: '#151515' }}>
                 <tr>
                   <th style={{ padding: '8px 12px' }}>#</th>
                   <th style={{ padding: '8px 12px' }}>Description / Head of Account</th>
@@ -259,10 +259,10 @@ export const ReceiptModal = ({ receipt, isOpen, onClose }) => {
                   </td>
                 </tr>
                 <tr style={{ background: '#F8E8D0', fontWeight: '700', fontSize: '0.95rem' }}>
-                  <td colSpan={2} style={{ padding: '10px 12px', color: '#0B2341' }}>
+                  <td colSpan={2} style={{ padding: '10px 12px', color: '#151515' }}>
                     TOTAL AMOUNT RECEIVED & SETTLED
                   </td>
-                  <td className="text-end" style={{ padding: '10px 12px', color: '#0B2341' }}>
+                  <td className="text-end" style={{ padding: '10px 12px', color: '#151515' }}>
                     ₹{receipt.amount.toLocaleString('en-IN')}
                   </td>
                 </tr>
@@ -271,11 +271,11 @@ export const ReceiptModal = ({ receipt, isOpen, onClose }) => {
           </div>
 
           {/* Signatures & Security Footer */}
-          <div className="d-flex align-items-end justify-content-between pt-4 border-top" style={{ borderColor: 'rgba(11, 35, 65, 0.2)' }}>
+          <div className="d-flex align-items-end justify-content-between pt-4 border-top" style={{ borderColor: 'rgba(21, 21, 21, 0.15)' }}>
             <div>
               <div className="d-flex align-items-center gap-2 mb-1">
-                <ShieldCheck size={16} color="#0B2341" />
-                <span style={{ fontSize: '0.78rem', fontWeight: '700', color: '#0B2341' }}>
+                <ShieldCheck size={16} color="#151515" />
+                <span style={{ fontSize: '0.78rem', fontWeight: '700', color: '#151515' }}>
                   Digitally Authenticated by EDUPAY DBMS
                 </span>
               </div>
@@ -285,11 +285,11 @@ export const ReceiptModal = ({ receipt, isOpen, onClose }) => {
             </div>
 
             <div className="text-center" style={{ minWidth: '150px' }}>
-              <div style={{ fontFamily: 'var(--font-serif)', fontSize: '1.1rem', fontStyle: 'italic', color: '#0B2341', marginBottom: '2px' }}>
+              <div style={{ fontFamily: 'var(--font-serif)', fontSize: '1.1rem', fontStyle: 'italic', color: '#151515', marginBottom: '2px' }}>
                 R. Kulkarni
               </div>
-              <div style={{ height: '1px', background: '#0B2341', width: '120px', margin: '0 auto 4px auto' }} />
-              <div style={{ fontSize: '0.72rem', fontWeight: '700', color: '#0B2341', textTransform: 'uppercase' }}>
+              <div style={{ height: '1px', background: '#151515', width: '120px', margin: '0 auto 4px auto' }} />
+              <div style={{ fontSize: '0.72rem', fontWeight: '700', color: '#151515', textTransform: 'uppercase' }}>
                 Finance Controller
               </div>
               <div style={{ fontSize: '0.65rem', color: '#6B7C93' }}>Apex University</div>

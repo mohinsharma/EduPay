@@ -137,8 +137,8 @@ export const SettingsPage = () => {
           <div className="card-almond p-4 d-flex flex-column justify-content-between">
             <div>
               <div className="d-flex align-items-center gap-2 mb-2">
-                <Shield size={20} color="#0B2341" />
-                <h5 style={{ fontFamily: 'var(--font-serif)', color: '#0B2341', fontWeight: '700', margin: 0 }}>
+                <Shield size={20} color="#151515" />
+                <h5 style={{ fontFamily: 'var(--font-serif)', color: '#151515', fontWeight: '700', margin: 0 }}>
                   Security Guarantee
                 </h5>
               </div>
@@ -147,7 +147,7 @@ export const SettingsPage = () => {
               </p>
             </div>
 
-            <div className="pt-4 border-top mt-4" style={{ borderColor: 'rgba(11, 35, 65, 0.2)' }}>
+            <div className="pt-4 border-top mt-4" style={{ borderColor: 'rgba(21, 21, 21, 0.2)' }}>
               <button
                 onClick={logout}
                 className="btn-edupay-danger w-100 py-2 justify-content-center"

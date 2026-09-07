@@ -449,9 +449,9 @@ export const PaymentCheckoutPage = () => {
           {/* Right Column: Order & Ledger Summary Card */}
           <div className="col-12 col-lg-5">
             <div className="card-almond position-sticky" style={{ top: '100px' }}>
-              <div className="d-flex align-items-center justify-content-between pb-3 border-bottom" style={{ borderColor: 'rgba(11, 35, 65, 0.2)' }}>
+              <div className="d-flex align-items-center justify-content-between pb-3 border-bottom" style={{ borderColor: 'rgba(21, 21, 21, 0.15)' }}>
                 <div>
-                  <h4 style={{ fontFamily: 'var(--font-serif)', color: '#0B2341', fontWeight: '700', margin: 0, fontSize: '1.3rem' }}>
+                  <h4 style={{ fontFamily: 'var(--font-serif)', color: '#151515', fontWeight: '700', margin: 0, fontSize: '1.3rem' }}>
                     Payment Summary
                   </h4>
                   <div style={{ fontSize: '0.78rem', color: '#4A5B6E' }}>Apex University Fee Invoice</div>
@@ -461,7 +461,7 @@ export const PaymentCheckoutPage = () => {
                     width: '36px',
                     height: '36px',
                     borderRadius: '8px',
-                    background: '#0B2341',
+                    background: '#151515',
                     color: '#D8B75C',
                     display: 'flex',
                     alignItems: 'center',
@@ -474,26 +474,26 @@ export const PaymentCheckoutPage = () => {
               </div>
 
               {/* Student Details */}
-              <div className="py-3 border-bottom" style={{ borderColor: 'rgba(11, 35, 65, 0.15)', fontSize: '0.88rem' }}>
+              <div className="py-3 border-bottom" style={{ borderColor: 'rgba(21, 21, 21, 0.12)', fontSize: '0.88rem' }}>
                 <div className="d-flex justify-content-between mb-1">
                   <span style={{ color: '#6B7C93' }}>Student:</span>
-                  <strong style={{ color: '#0B2341' }}>{student.name}</strong>
+                  <strong style={{ color: '#151515' }}>{student.name}</strong>
                 </div>
                 <div className="d-flex justify-content-between mb-1">
                   <span style={{ color: '#6B7C93' }}>Roll Number:</span>
-                  <strong style={{ color: '#0B2341', fontFamily: 'var(--font-mono)' }}>{student.rollNo}</strong>
+                  <strong style={{ color: '#151515', fontFamily: 'var(--font-mono)' }}>{student.rollNo}</strong>
                 </div>
                 <div className="d-flex justify-content-between">
                   <span style={{ color: '#6B7C93' }}>Program / Sem:</span>
-                  <strong style={{ color: '#0B2341' }}>{student.courseCode} Sem {student.semester}</strong>
+                  <strong style={{ color: '#151515' }}>{student.courseCode} Sem {student.semester}</strong>
                 </div>
               </div>
 
               {/* Financial Computation Breakdown */}
-              <div className="py-3 border-bottom d-flex flex-column gap-2" style={{ borderColor: 'rgba(11, 35, 65, 0.15)', fontSize: '0.88rem' }}>
+              <div className="py-3 border-bottom d-flex flex-column gap-2" style={{ borderColor: 'rgba(21, 21, 21, 0.12)', fontSize: '0.88rem' }}>
                 <div className="d-flex justify-content-between">
                   <span style={{ color: '#4A5B6E' }}>Gross Assigned Fee</span>
-                  <span style={{ color: '#0B2341', fontWeight: '600' }}>₹{Number(student.totalFee).toLocaleString('en-IN')}</span>
+                  <span style={{ color: '#151515', fontWeight: '600' }}>₹{Number(student.totalFee).toLocaleString('en-IN')}</span>
                 </div>
 
                 <div className="d-flex justify-content-between">
@@ -510,18 +510,18 @@ export const PaymentCheckoutPage = () => {
 
                 <div className="d-flex justify-content-between">
                   <span style={{ color: '#4A5B6E' }}>Previously Settled</span>
-                  <span style={{ color: '#0B2341', fontWeight: '600' }}>- ₹{Number(student.paidAmount).toLocaleString('en-IN')}</span>
+                  <span style={{ color: '#151515', fontWeight: '600' }}>- ₹{Number(student.paidAmount).toLocaleString('en-IN')}</span>
                 </div>
 
-                <div className="d-flex justify-content-between pt-2 border-top" style={{ borderColor: 'rgba(11, 35, 65, 0.15)' }}>
-                  <span style={{ color: '#0B2341', fontWeight: '700' }}>Total Pending Balance</span>
-                  <span style={{ color: '#0B2341', fontWeight: '700', fontFamily: 'var(--font-mono)' }}>₹{pendingAmount.toLocaleString('en-IN')}</span>
+                <div className="d-flex justify-content-between pt-2 border-top" style={{ borderColor: 'rgba(21, 21, 21, 0.12)' }}>
+                  <span style={{ color: '#151515', fontWeight: '700' }}>Total Pending Balance</span>
+                  <span style={{ color: '#151515', fontWeight: '700', fontFamily: 'var(--font-mono)' }}>₹{pendingAmount.toLocaleString('en-IN')}</span>
                 </div>
               </div>
 
               {/* Amount to be charged */}
               <div className="pt-3">
-                <div className="p-3 rounded mb-3" style={{ background: '#0B2341', color: '#FFFDF8' }}>
+                <div className="p-3 rounded mb-3" style={{ background: '#151515', color: '#FFFDF8' }}>
                   <div style={{ fontSize: '0.76rem', color: '#D8B75C', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                     Amount Being Charged Now
                   </div>

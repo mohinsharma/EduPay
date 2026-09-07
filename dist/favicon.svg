@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none">
   <!-- EduPay Favicon — Italian Renaissance E -->
-  <rect width="48" height="48" rx="11" fill="#07182D" stroke="#2B384E" stroke-width="1.2"/>
+  <rect width="48" height="48" rx="11" fill="#0A0A0A" stroke="#2B2B2B" stroke-width="1.2"/>
   <g fill="#FFFDF8">
     <path d="M14 12C14 11.2 15 11 16.5 11H21.5C21 12.3 20.3 13.5 19.5 14.5V33.5C20.3 34.5 21 35.7 21.5 37H16.5C15 37 14 36.8 14 36V12Z" />
     <path d="M18.5 11C21.5 11 27 10.7 31.5 12.5C34.2 13.6 36 15.7 35 17.7C34.1 19.5 31.7 19.2 30.7 17.5C29.7 15.7 27.7 14.2 24 14.2H18.5V11Z" />

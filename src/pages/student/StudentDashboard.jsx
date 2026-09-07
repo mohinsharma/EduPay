@@ -147,7 +147,7 @@ export const StudentDashboard = () => {
                   height: '46px',
                   borderRadius: '12px',
                   background: 'var(--gold-gradient)',
-                  color: '#07182D',
+                  color: '#0A0A0A',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',

@@ -52,12 +52,12 @@ export const SignupPage = () => {
   };
 
   return (
-    <div className="min-vh-100 d-flex flex-column flex-lg-row" style={{ background: '#07182D' }}>
+    <div className="min-vh-100 d-flex flex-column flex-lg-row" style={{ background: '#0A0A0A' }}>
       {/* Left Editorial Promo */}
       <div
         className="col-12 col-lg-5 d-flex flex-column justify-content-between p-4 p-md-5"
         style={{
-          background: 'linear-gradient(145deg, #07182D 0%, #0B2341 100%)',
+          background: 'linear-gradient(145deg, #000000 0%, #0A0A0A 50%, #151515 100%)',
           borderRight: '1px solid rgba(200, 166, 70, 0.25)'
         }}
       >

@@ -77,12 +77,12 @@ export const LoginPage = () => {
   };
 
   return (
-    <div className="min-vh-100 d-flex flex-column flex-lg-row" style={{ background: '#07182D' }}>
+    <div className="min-vh-100 d-flex flex-column flex-lg-row" style={{ background: '#0A0A0A' }}>
       {/* Left Cinematic Editorial Showcase (Section 7 & 8) */}
       <div
         className="col-12 col-lg-6 d-flex flex-column justify-content-between p-4 p-md-5 position-relative overflow-hidden"
         style={{
-          background: 'linear-gradient(145deg, #07182D 0%, #0B2341 50%, #143A63 100%)',
+          background: 'linear-gradient(145deg, #000000 0%, #0A0A0A 50%, #151515 100%)',
           borderRight: '1px solid rgba(200, 166, 70, 0.25)',
           minHeight: '400px'
         }}
@@ -168,25 +168,49 @@ export const LoginPage = () => {
               </div>
             </div>
           </div>
+
+          {/* Quick Metrics Strip */}
+          <div className="d-flex gap-4 pt-3 mt-4" style={{ borderTop: '1px solid rgba(200, 166, 70, 0.15)' }}>
+            <div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '1.25rem', fontWeight: '700', color: '#D8B75C' }}>
+                ₹7.4L
+              </div>
+              <div style={{ fontSize: '0.72rem', color: '#9CA9B8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                Active Ledger
+              </div>
+            </div>
+            <div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '1.25rem', fontWeight: '700', color: '#34D399' }}>
+                100%
+              </div>
+              <div style={{ fontSize: '0.72rem', color: '#9CA9B8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                Atomic ACID
+              </div>
+            </div>
+            <div>
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: '1.25rem', fontWeight: '700', color: '#FFFDF8' }}>
+                0s
+              </div>
+              <div style={{ fontSize: '0.72rem', color: '#9CA9B8', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                Settlement Drift
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Bottom Trust Credentials */}
-        <div className="pt-3 d-flex align-items-center justify-content-between" style={{ zIndex: 2, borderTop: '1px solid rgba(200, 166, 70, 0.15)', fontSize: '0.78rem', color: '#9CA9B8' }}>
-          <span>© 2026 Apex University EDUPAY</span>
-          <span>Accredited NAAC Grade A++</span>
+        {/* Bottom Tag */}
+        <div style={{ zIndex: 2, fontSize: '0.76rem', color: '#9CA9B8' }}>
+          <span>Apex University Bursar Division • System v2.4</span>
         </div>
       </div>
 
-      {/* Right Login Form Container */}
-      <div className="col-12 col-lg-6 d-flex align-items-center justify-content-center p-4 p-md-5">
-        <div
-          className="card-navy anim-scale-in p-4 p-md-5"
-          style={{ maxWidth: '480px', width: '100%', border: '1.5px solid rgba(200, 166, 70, 0.35)', boxShadow: '0 20px 50px rgba(0,0,0,0.6)' }}
-        >
-          {/* Header */}
+      {/* Right Interactive Form Area */}
+      <div className="col-12 col-lg-6 d-flex align-items-center justify-content-center p-4 p-md-5" style={{ background: '#0A0A0A' }}>
+        <div style={{ maxWidth: '440px', width: '100%' }}>
+          
           <div className="mb-4">
-            <span style={{ fontSize: '0.78rem', fontWeight: '800', letterSpacing: '0.1em', textTransform: 'uppercase', color: '#D8B75C' }}>
-              Portal Authentication
+            <span style={{ fontSize: '0.75rem', fontWeight: '700', letterSpacing: '0.12em', color: '#D8B75C', textTransform: 'uppercase' }}>
+              Authentication
             </span>
             <h2 className="editorial-heading my-1" style={{ fontSize: '2rem' }}>
               Welcome back
@@ -197,7 +221,7 @@ export const LoginPage = () => {
           </div>
 
           {/* Student vs Admin Role Selector Pill */}
-          <div className="p-1 rounded-pill d-flex gap-1 mb-4" style={{ background: '#07182D', border: '1px solid rgba(200, 166, 70, 0.25)' }}>
+          <div className="p-1 rounded-pill d-flex gap-1 mb-4" style={{ background: '#151515', border: '1px solid rgba(200, 166, 70, 0.25)' }}>
             <button
               type="button"
               onClick={() => handleRoleChange('student')}
@@ -206,7 +230,7 @@ export const LoginPage = () => {
                 padding: '8px 16px',
                 borderRadius: '20px',
                 background: role === 'student' ? 'var(--gold-gradient)' : 'transparent',
-                color: role === 'student' ? '#07182D' : '#9CA9B8',
+                color: role === 'student' ? '#0A0A0A' : '#9CA9B8',
                 fontWeight: '700',
                 fontSize: '0.84rem',
                 border: 'none',
@@ -230,7 +254,7 @@ export const LoginPage = () => {
                 padding: '8px 16px',
                 borderRadius: '20px',
                 background: role === 'admin' ? 'var(--gold-gradient)' : 'transparent',
-                color: role === 'admin' ? '#07182D' : '#9CA9B8',
+                color: role === 'admin' ? '#0A0A0A' : '#9CA9B8',
                 fontWeight: '700',
                 fontSize: '0.84rem',
                 border: 'none',

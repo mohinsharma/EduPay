@@ -36,7 +36,7 @@ const metrics = [
     formatted: '8',
     sub: 'Across CSE, ECE, ME departments',
     progress: 1,
-    color: '#38BDF8',
+    color: '#FAF9F6',
     icon: <Users size={18} />,
   },
 ];
@@ -186,7 +186,7 @@ export const FinancialClaritySection = () => {
             padding: '2.5rem',
             border: '1px solid rgba(200,166,70,0.12)',
             borderRadius: 'var(--radius-xl)',
-            background: 'rgba(7,24,45,0.3)'
+            background: 'rgba(21,21,21,0.5)'
           }}>
             <div>
               <div className="section-eyebrow" style={{ marginBottom: '0.75rem' }}>Payment Status</div>

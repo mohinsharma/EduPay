@@ -16,7 +16,7 @@ const studentFeatures = [
     title: 'Fee Overview',
     desc: 'Complete semester-wise fee breakdown with scholarship adjustments and pending balance.',
     tag: 'Transparent',
-    color: '#38BDF8',
+    color: '#C8A646',
   },
   {
     icon: <Clock size={22} color="#FFFDF8" />,
@@ -144,7 +144,7 @@ export const StudentExperienceSection = () => {
                 fontFamily: 'var(--font-sans)',
                 fontSize: '1.05rem',
                 fontWeight: '700',
-                color: '#071A2F',
+                color: 'var(--text-dark)',
                 marginBottom: '0.5rem',
                 letterSpacing: '-0.01em'
               }}>

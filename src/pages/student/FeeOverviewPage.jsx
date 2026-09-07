@@ -101,8 +101,8 @@ export const FeeOverviewPage = () => {
           <div className="card-almond h-100 d-flex flex-column justify-content-between">
             <div>
               <div className="d-flex align-items-center gap-2 mb-2">
-                <Info size={20} color="#0B2341" />
-                <h5 style={{ fontFamily: 'var(--font-serif)', color: '#0B2341', fontWeight: '700', margin: 0, fontSize: '1.25rem' }}>
+                <Info size={20} color="#151515" />
+                <h5 style={{ fontFamily: 'var(--font-serif)', color: '#151515', fontWeight: '700', margin: 0, fontSize: '1.25rem' }}>
                   Important Payment Terms
                 </h5>
               </div>
@@ -118,7 +118,7 @@ export const FeeOverviewPage = () => {
 
             <div className="p-3 rounded" style={{ background: '#FFF8EE', border: '1px solid rgba(200, 166, 70, 0.4)' }}>
               <div style={{ fontSize: '0.8rem', color: '#6B7C93' }}>Bursar Contact Desk</div>
-              <div style={{ fontWeight: '700', color: '#0B2341' }}>bursar@apexuniv.edu | Ext: 4192</div>
+              <div style={{ fontWeight: '700', color: '#151515' }}>bursar@apexuniv.edu | Ext: 4192</div>
             </div>
           </div>
         </div>

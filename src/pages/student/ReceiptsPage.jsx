@@ -72,14 +72,14 @@ export const ReceiptsPage = () => {
               >
                 {/* Top Badge */}
                 <div>
-                  <div className="d-flex align-items-center justify-content-between pb-3 border-bottom" style={{ borderColor: 'rgba(11, 35, 65, 0.2)' }}>
+                  <div className="d-flex align-items-center justify-content-between pb-3 border-bottom" style={{ borderColor: 'rgba(21, 21, 21, 0.15)' }}>
                     <div className="d-flex align-items-center gap-2">
                       <div
                         style={{
                           width: '32px',
                           height: '32px',
                           borderRadius: '6px',
-                          background: '#0B2341',
+                          background: '#151515',
                           color: '#D8B75C',
                           display: 'flex',
                           alignItems: 'center',
@@ -90,7 +90,7 @@ export const ReceiptsPage = () => {
                         E
                       </div>
                       <div>
-                        <div style={{ fontWeight: '700', color: '#0B2341', fontSize: '0.9rem' }}>{p.receiptNo}</div>
+                        <div style={{ fontWeight: '700', color: '#151515', fontSize: '0.9rem' }}>{p.receiptNo}</div>
                         <div style={{ fontSize: '0.72rem', color: '#6B7C93' }}>Apex University Voucher</div>
                       </div>
                     </div>
@@ -104,35 +104,35 @@ export const ReceiptsPage = () => {
                   <div className="py-3 d-flex flex-column gap-2" style={{ fontSize: '0.86rem' }}>
                     <div className="d-flex justify-content-between">
                       <span style={{ color: '#6B7C93' }}>Amount Settled:</span>
-                      <strong style={{ color: '#0B2341', fontSize: '1.2rem', fontFamily: 'var(--font-mono)' }}>
+                      <strong style={{ color: '#151515', fontSize: '1.2rem', fontFamily: 'var(--font-mono)' }}>
                         ₹{p.amount.toLocaleString('en-IN')}
                       </strong>
                     </div>
 
                     <div className="d-flex justify-content-between">
                       <span style={{ color: '#6B7C93' }}>Fee Head:</span>
-                      <strong style={{ color: '#0B2341', textAlign: 'right', maxWidth: '60%' }}>{p.feeType}</strong>
+                      <strong style={{ color: '#151515', textAlign: 'right', maxWidth: '60%' }}>{p.feeType}</strong>
                     </div>
 
                     <div className="d-flex justify-content-between">
                       <span style={{ color: '#6B7C93' }}>Payment Date:</span>
-                      <span style={{ color: '#0B2341', fontWeight: '600' }}>{p.paymentDate}</span>
+                      <span style={{ color: '#151515', fontWeight: '600' }}>{p.paymentDate}</span>
                     </div>
 
                     <div className="d-flex justify-content-between">
                       <span style={{ color: '#6B7C93' }}>Transaction ID:</span>
-                      <span style={{ color: '#0B2341', fontFamily: 'var(--font-mono)', fontWeight: '600' }}>{p.id}</span>
+                      <span style={{ color: '#151515', fontFamily: 'var(--font-mono)', fontWeight: '600' }}>{p.id}</span>
                     </div>
 
                     <div className="d-flex justify-content-between">
                       <span style={{ color: '#6B7C93' }}>Mode:</span>
-                      <span style={{ color: '#0B2341', fontWeight: '600' }}>{p.paymentMethod}</span>
+                      <span style={{ color: '#151515', fontWeight: '600' }}>{p.paymentMethod}</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Card Actions */}
-                <div className="pt-3 border-top d-flex gap-2" style={{ borderColor: 'rgba(11, 35, 65, 0.2)' }}>
+                <div className="pt-3 border-top d-flex gap-2" style={{ borderColor: 'rgba(21, 21, 21, 0.15)' }}>
                   <button
                     onClick={() => setSelectedReceipt(p)}
                     className="btn-edupay-primary flex-fill"
@@ -147,7 +147,7 @@ export const ReceiptsPage = () => {
                       addToast(`Downloading ${p.receiptNo} PDF...`);
                     }}
                     className="btn-icon-gold"
-                    style={{ width: '38px', height: '38px', minWidth: '38px', background: '#0B2341', color: '#D8B75C' }}
+                    style={{ width: '38px', height: '38px', minWidth: '38px', background: '#151515', color: '#D8B75C' }}
                     title="Direct PDF Download"
                   >
                     <Download size={16} />

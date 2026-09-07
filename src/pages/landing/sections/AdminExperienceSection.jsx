@@ -91,7 +91,7 @@ export const AdminExperienceSection = () => {
               border: '1px solid rgba(200,166,70,0.2)',
               borderRadius: 'var(--radius-lg)',
               overflow: 'hidden',
-              background: 'rgba(7,24,45,0.6)',
+              background: 'rgba(21,21,21,0.7)',
               backdropFilter: 'blur(10px)'
             }}>
               {/* Table header */}
@@ -117,7 +117,7 @@ export const AdminExperienceSection = () => {
                 display: 'grid', gridTemplateColumns: '1fr 1.2fr auto auto auto',
                 padding: '0.6rem 1.5rem',
                 borderBottom: '1px solid rgba(200,166,70,0.1)',
-                background: 'rgba(7,24,45,0.4)'
+                background: 'rgba(32,32,32,0.6)'
               }}>
                 {['ROLL NO', 'STUDENT', 'DEPT', 'PAID', 'STATUS'].map(h => (
                   <span key={h} style={{ fontSize: '0.65rem', fontWeight: '700', letterSpacing: '0.1em', color: 'var(--gold-primary)', textTransform: 'uppercase' }}>{h}</span>

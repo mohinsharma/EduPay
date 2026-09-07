@@ -236,7 +236,7 @@ const HeroVisualization = () => {
         {/* Central hub circle */}
         <g style={{ animation: 'scaleIn 0.6s ease both', animationDelay: '1.0s' }}>
           <circle cx="300" cy="240" r="50" fill="none" stroke="rgba(200,166,70,0.15)" strokeWidth="1" strokeDasharray="6 4" />
-          <circle cx="300" cy="240" r="35" fill="rgba(7,26,47,0.8)" stroke="rgba(200,166,70,0.35)" strokeWidth="1" />
+          <circle cx="300" cy="240" r="35" fill="rgba(10,10,10,0.9)" stroke="rgba(200,166,70,0.35)" strokeWidth="1" />
           <text x="300" y="235" textAnchor="middle" fill="#C8A646" fontSize="9" fontFamily="var(--font-sans)" fontWeight="700" letterSpacing="2" textTransform="uppercase">
             EDU
           </text>
@@ -249,7 +249,7 @@ const HeroVisualization = () => {
         {/* Fee card */}
         <g style={{ animation: 'fadeInUp 0.5s ease both', animationDelay: '1.6s' }}
           transform="translate(30, 40)">
-          <rect width="130" height="52" rx="8" fill="rgba(11,35,65,0.9)" stroke="rgba(200,166,70,0.3)" strokeWidth="0.8" />
+          <rect width="130" height="52" rx="8" fill="rgba(21,21,21,0.95)" stroke="rgba(200,166,70,0.3)" strokeWidth="0.8" />
           <text x="12" y="20" fill="rgba(156,169,184,0.8)" fontSize="7.5" fontFamily="var(--font-sans)" fontWeight="600" letterSpacing="1.5">TOTAL FEES</text>
           <text x="12" y="40" fill="#FFFDF8" fontSize="16" fontFamily="var(--font-display)" fontWeight="700">₹7,40,000</text>
         </g>
@@ -257,7 +257,7 @@ const HeroVisualization = () => {
         {/* Collection card */}
         <g style={{ animation: 'fadeInUp 0.5s ease both', animationDelay: '1.9s' }}
           transform="translate(360, 30)">
-          <rect width="130" height="52" rx="8" fill="rgba(11,35,65,0.9)" stroke="rgba(16,185,129,0.3)" strokeWidth="0.8" />
+          <rect width="130" height="52" rx="8" fill="rgba(21,21,21,0.95)" stroke="rgba(16,185,129,0.3)" strokeWidth="0.8" />
           <text x="12" y="20" fill="rgba(156,169,184,0.8)" fontSize="7.5" fontFamily="var(--font-sans)" fontWeight="600" letterSpacing="1.5">COLLECTED</text>
           <text x="12" y="40" fill="#34D399" fontSize="16" fontFamily="var(--font-display)" fontWeight="700">₹4,68,000</text>
         </g>
@@ -265,15 +265,15 @@ const HeroVisualization = () => {
         {/* Pending card */}
         <g style={{ animation: 'fadeInRight 0.5s ease both', animationDelay: '2.1s' }}
           transform="translate(370, 390)">
-          <rect width="130" height="52" rx="8" fill="rgba(11,35,65,0.9)" stroke="rgba(245,158,11,0.3)" strokeWidth="0.8" />
-          <text x="12" y="20" fill="rgba(156,169,184,0.8)" fontSize="7.5" fontFamily="var(--font-sans)" fontWeight="600" letterSpacing="1.5">PENDING</text>
-          <text x="12" y="40" fill="#FBBF24" fontSize="16" fontFamily="var(--font-display)" fontWeight="700">₹2,72,000</text>
+          <rect width="130" height="52" rx="8" fill="rgba(21,21,21,0.95)" stroke="rgba(179,38,30,0.3)" strokeWidth="0.8" />
+          <text x="12" y="20" fill="rgba(179,38,30,0.9)" fontSize="7.5" fontFamily="var(--font-sans)" fontWeight="600" letterSpacing="1.5">PENDING</text>
+          <text x="12" y="40" fill="#B3261E" fontSize="16" fontFamily="var(--font-display)" fontWeight="700">₹2,72,000</text>
         </g>
 
         {/* Students card */}
         <g style={{ animation: 'fadeInLeft 0.5s ease both', animationDelay: '2.0s' }}
           transform="translate(10, 390)">
-          <rect width="130" height="52" rx="8" fill="rgba(11,35,65,0.9)" stroke="rgba(200,166,70,0.25)" strokeWidth="0.8" />
+          <rect width="130" height="52" rx="8" fill="rgba(21,21,21,0.95)" stroke="rgba(200,166,70,0.25)" strokeWidth="0.8" />
           <text x="12" y="20" fill="rgba(156,169,184,0.8)" fontSize="7.5" fontFamily="var(--font-sans)" fontWeight="600" letterSpacing="1.5">STUDENTS</text>
           <text x="12" y="40" fill="#FFFDF8" fontSize="16" fontFamily="var(--font-display)" fontWeight="700">8 Active</text>
         </g>

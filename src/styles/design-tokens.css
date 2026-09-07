@@ -1,68 +1,80 @@
 :root {
   /* ==========================================================================
-     EDUPAY LUXURY EDITORIAL COLOR SYSTEM
-     60% Deep Navy / 25% Ivory/Paper / 10% Gold / 5% Supporting
+     EDUPAY EDITORIAL COLOR SYSTEM
+     Black + Charcoal + Graphite + Grey + Ivory + White + Controlled Red Accent
+     STRICTLY NO BLUE
      ========================================================================== */
 
-  /* Deep Navy Tones */
-  --bg-deep: #071A2F;
-  --bg-dark-base: #07182D;
-  --bg-dark-navy: #0B2341;
-  --bg-dark-secondary: #12395C;
-  --bg-dark-card: #0D284B;
-  --bg-dark-card-hover: #12345E;
-  --bg-dark-subtle: #184472;
-  --bg-research: #0B2341;
-  --bg-midnight: #040E1A;
+  /* Black & Charcoal Tones */
+  --bg-deep: #0A0A0A;
+  --bg-midnight: #000000;
+  --bg-dark-base: #0A0A0A;
+  --bg-dark-navy: #151515;
+  --bg-dark-secondary: #1A1A1A;
+  --bg-dark-card: #151515;
+  --bg-dark-card-hover: #202020;
+  --bg-dark-subtle: #2B2B2B;
+  --bg-research: #151515;
+  --bg-charcoal: #151515;
+  --bg-graphite: #2B2B2B;
 
-  /* Gold Accents — use sparingly and purposefully */
+  /* Red Accents — Controlled editorial emphasis */
+  --red-accent: #B3261E;
+  --red-deep: #8E1B16;
+  --red-subtle: rgba(179, 38, 30, 0.15);
+  --red-glow: rgba(179, 38, 30, 0.35);
+  --red-border: rgba(179, 38, 30, 0.35);
+
+  /* Gold Accents — restrained */
   --gold-primary: #C8A646;
   --gold-light: #D8B75C;
   --gold-soft: #E5C87A;
   --gold-dark: #9A7B2C;
   --gold-antique: #A98A3A;
-  --gold-glow: rgba(200, 166, 70, 0.18);
-  --gold-glow-heavy: rgba(200, 166, 70, 0.35);
+  --gold-glow: rgba(200, 166, 70, 0.15);
+  --gold-glow-heavy: rgba(200, 166, 70, 0.3);
   --gold-gradient: linear-gradient(135deg, #D8B75C 0%, #C8A646 50%, #A8862F 100%);
   --gold-gradient-hover: linear-gradient(135deg, #E6C870 0%, #D8B75C 50%, #B89337 100%);
-  --gold-border: rgba(200, 166, 70, 0.28);
-  --gold-border-subtle: rgba(200, 166, 70, 0.15);
-  --gold-line: rgba(200, 166, 70, 0.5);
+  --gold-border: rgba(200, 166, 70, 0.25);
+  --gold-border-subtle: rgba(200, 166, 70, 0.12);
+  --gold-line: rgba(200, 166, 70, 0.4);
 
-  /* Light Editorial Surfaces — warm paper/ivory for contrast sections */
-  --surface-almond: #FFEBCD;
-  --surface-bisque: #FFE4C4;
-  --surface-almond-soft: #FFF5E8;
-  --surface-bisque-card: #FFFDF8;
-  --surface-paper: #F8F5EE;
-  --surface-ivory: #FFFDF8;
-  --surface-border: rgba(200, 166, 70, 0.35);
+  /* Light Editorial Surfaces */
+  --surface-almond: #FAF9F6;
+  --surface-bisque: #F2F2F0;
+  --surface-almond-soft: #FAF9F6;
+  --surface-bisque-card: #FFFFFF;
+  --surface-paper: #F2F2F0;
+  --surface-ivory: #FFFFF0;
+  --surface-border: #E2E8F0;
 
   /* Text Colors */
-  --text-white: #FFFDF8;
-  --text-light: #E6ECF4;
-  --text-muted: #9CA9B8;
-  --text-muted-dark: #B7C2CF;
-  --text-dim: #6B7C93;
-  --text-dark: #071A2F;
-  --text-dark-body: #0B2341;
-  --text-dark-muted: #4A5B6E;
-  --text-dark-secondary: #667085;
+  --text-white: #FFFFFF;
+  --text-light: #F2F2F0;
+  --text-ivory: #FFFFF0;
+  --text-muted: #B8B8B8;
+  --text-muted-dark: #888888;
+  --text-dim: #666666;
+  --text-dark: #0A0A0A;
+  --text-dark-body: #151515;
+  --text-dark-muted: #4A4A4A;
+  --text-dark-secondary: #666666;
   --text-gold: #D8B75C;
+  --text-red: #B3261E;
 
-  /* Restrained State Colors */
+  /* State Colors */
   --success-emerald: #10B981;
   --success-bg: rgba(16, 185, 129, 0.12);
   --success-border: rgba(16, 185, 129, 0.3);
   --warning-amber: #F59E0B;
   --warning-bg: rgba(245, 158, 11, 0.12);
   --warning-border: rgba(245, 158, 11, 0.3);
-  --error-crimson: #EF4444;
-  --error-bg: rgba(239, 68, 68, 0.12);
-  --error-border: rgba(239, 68, 68, 0.3);
-  --info-sky: #38BDF8;
-  --info-bg: rgba(56, 189, 248, 0.12);
-  --info-border: rgba(56, 189, 248, 0.3);
+  --error-crimson: #B3261E;
+  --error-bg: rgba(179, 38, 30, 0.12);
+  --error-border: rgba(179, 38, 30, 0.3);
+  --info-neutral: #E2E8F0;
+  --info-bg: rgba(255, 255, 255, 0.08);
+  --info-border: rgba(255, 255, 255, 0.2);
 
   /* Typography */
   --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
@@ -70,7 +82,7 @@
   --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
-  /* Landing Typography Scale — clamp() for fluid responsive sizing */
+  /* Landing Typography Scale — clamp() */
   --text-hero: clamp(3rem, 8vw, 7.5rem);
   --text-display: clamp(2.5rem, 5vw, 5rem);
   --text-section: clamp(2rem, 4vw, 3.75rem);
@@ -91,12 +103,13 @@
   --container-pad: clamp(20px, 5vw, 80px);
 
   /* Shadows */
-  --shadow-sm: 0 2px 8px rgba(7, 24, 45, 0.2);
-  --shadow-md: 0 8px 24px rgba(7, 24, 45, 0.35);
-  --shadow-lg: 0 16px 40px rgba(7, 24, 45, 0.5);
-  --shadow-xl: 0 32px 80px rgba(4, 14, 26, 0.7);
-  --shadow-gold: 0 8px 30px rgba(200, 166, 70, 0.25);
-  --shadow-inner-gold: inset 0 1px 1px rgba(255, 255, 255, 0.2), inset 0 -1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+  --shadow-xl: 0 32px 80px rgba(0, 0, 0, 0.8);
+  --shadow-gold: 0 8px 30px rgba(200, 166, 70, 0.2);
+  --shadow-red: 0 8px 30px rgba(179, 38, 30, 0.25);
+  --shadow-inner-gold: inset 0 1px 1px rgba(255, 255, 255, 0.15), inset 0 -1px 2px rgba(0, 0, 0, 0.5);
 
   /* Transitions */
   --transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);

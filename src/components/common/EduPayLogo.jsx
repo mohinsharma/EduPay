@@ -50,13 +50,13 @@ export const EduPayLogo = ({
         accentDot: '#785A14'
       }
     : {
-        containerBg: '#07182D',
-        containerBorder: 'rgba(200, 166, 70, 0.3)',
+        containerBg: '#0A0A0A',
+        containerBorder: '#2B2B2B',
         eFill: '#FFFDF8',
         wordEdu: '#FFFDF8',
         wordPay: '#C8A646',
         payAccent: '#D8B75C',
-        subText: '#9CA9B8',
+        subText: '#B8B8B8',
         accentDot: '#D8B75C'
       };
 

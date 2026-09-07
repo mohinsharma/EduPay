@@ -54,13 +54,13 @@ export const BottomNav = () => {
                     height: '42px',
                     borderRadius: '50%',
                     background: 'var(--gold-gradient)',
-                    color: '#07182D',
+                    color: '#0A0A0A',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     marginTop: '-24px',
                     boxShadow: '0 4px 15px rgba(200, 166, 70, 0.4)',
-                    border: '2px solid #07182D'
+                    border: '2px solid #0A0A0A'
                   }}
                 >
                   {item.icon}

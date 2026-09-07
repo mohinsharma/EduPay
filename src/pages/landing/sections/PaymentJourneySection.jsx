@@ -147,7 +147,7 @@ export const PaymentJourneySection = () => {
             padding: '2rem 2.5rem',
             border: '1px solid rgba(200,166,70,0.2)',
             borderRadius: 'var(--radius-lg)',
-            background: 'rgba(11,35,65,0.4)',
+            background: 'rgba(21,21,21,0.7)',
             transition: 'all 0.4s ease',
             minHeight: '100px'
           }}>
@@ -178,7 +178,7 @@ export const PaymentJourneySection = () => {
                 <div style={{
                   width: '40px', height: '40px', borderRadius: '50%', flexShrink: 0,
                   border: `1.5px solid ${activeStep >= i ? 'var(--gold-primary)' : 'rgba(200,166,70,0.2)'}`,
-                  background: activeStep >= i ? 'rgba(200,166,70,0.1)' : 'rgba(7,24,45,0.6)',
+                  background: activeStep >= i ? 'rgba(200,166,70,0.1)' : 'rgba(21,21,21,0.8)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   color: activeStep >= i ? 'var(--gold-primary)' : 'var(--text-dim)',
                   transition: 'all 0.4s ease'

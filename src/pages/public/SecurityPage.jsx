@@ -18,7 +18,7 @@ import { SectionReveal } from '../../components/common/SectionReveal';
 
 export const SecurityPage = () => {
   return (
-    <div style={{ background: '#071A2F', color: '#FFFDF8', minHeight: '100vh' }}>
+    <div style={{ background: '#0A0A0A', color: '#FFFDF8', minHeight: '100vh' }}>
       <LandingNavbar />
 
       <main style={{ paddingTop: '100px' }}>
@@ -63,7 +63,7 @@ export const SecurityPage = () => {
         </section>
 
         {/* 6 Security Layers Grid */}
-        <section style={{ background: '#0B2341', borderTop: '1px solid rgba(200,166,70,0.15)', borderBottom: '1px solid rgba(200,166,70,0.15)', padding: '5rem 0' }}>
+        <section style={{ background: '#151515', borderTop: '1px solid rgba(200,166,70,0.15)', borderBottom: '1px solid rgba(200,166,70,0.15)', padding: '5rem 0' }}>
           <div className="landing-container">
             <div className="row g-4">
               
@@ -107,7 +107,7 @@ export const SecurityPage = () => {
               ].map((item, idx) => (
                 <div key={item.title} className="col-12 col-md-6 col-lg-4">
                   <SectionReveal variant="up" delay={idx * 70}>
-                    <div style={{ background: 'rgba(7, 26, 47, 0.7)', border: '1px solid rgba(200, 166, 70, 0.2)', borderRadius: '14px', padding: '1.75rem', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }} className="hover-lift">
+                    <div style={{ background: '#202020', border: '1px solid rgba(200, 166, 70, 0.2)', borderRadius: '14px', padding: '1.75rem', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }} className="hover-lift">
                       <div>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
                           <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(200, 166, 70, 0.12)', border: '1px solid rgba(200, 166, 70, 0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#D8B75C' }}>

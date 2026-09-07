@@ -36,7 +36,7 @@ export const NotificationDrawer = ({ isOpen, onClose }) => {
           width: '100%',
           maxWidth: '440px',
           height: '100%',
-          background: '#07182D',
+          background: '#0A0A0A',
           borderLeft: '1px solid rgba(200, 166, 70, 0.3)',
           display: 'flex',
           flexDirection: 'column',
@@ -53,7 +53,7 @@ export const NotificationDrawer = ({ isOpen, onClose }) => {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            background: '#0B2341'
+            background: '#151515'
           }}
         >
           <div className="d-flex align-items-center gap-2">
@@ -108,7 +108,7 @@ export const NotificationDrawer = ({ isOpen, onClose }) => {
             </div>
           ) : (
             userNotifs.map(n => {
-              let icon = <Info size={16} color="#38BDF8" />;
+              let icon = <Info size={16} color="var(--gold-light)" />;
               let borderColor = 'rgba(200, 166, 70, 0.2)';
               if (n.type === 'ALERT') {
                 icon = <AlertCircle size={16} color="#F59E0B" />;
@@ -123,7 +123,7 @@ export const NotificationDrawer = ({ isOpen, onClose }) => {
                   key={n.id}
                   onClick={() => markNotificationRead(n.id)}
                   style={{
-                    background: n.isRead ? 'rgba(11, 35, 65, 0.4)' : 'rgba(20, 58, 99, 0.65)',
+                    background: n.isRead ? '#151515' : '#202020',
                     border: `1px solid ${borderColor}`,
                     borderRadius: '10px',
                     padding: '14px',
@@ -170,7 +170,7 @@ export const NotificationDrawer = ({ isOpen, onClose }) => {
           style={{
             padding: '16px 24px',
             borderTop: '1px solid rgba(200, 166, 70, 0.2)',
-            background: '#0B2341'
+            background: '#151515'
           }}
         >
           <button

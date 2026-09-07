@@ -19,7 +19,7 @@ import { SectionReveal } from '../../components/common/SectionReveal';
 
 export const PlatformPage = () => {
   return (
-    <div style={{ background: '#071A2F', color: '#FFFDF8', minHeight: '100vh' }}>
+    <div style={{ background: '#0A0A0A', color: '#FFFDF8', minHeight: '100vh' }}>
       <LandingNavbar />
 
       <main style={{ paddingTop: '100px' }}>
@@ -64,19 +64,19 @@ export const PlatformPage = () => {
         </section>
 
         {/* Dual Portal Showcase: Student & Admin */}
-        <section style={{ background: '#0B2341', borderTop: '1px solid rgba(200,166,70,0.15)', borderBottom: '1px solid rgba(200,166,70,0.15)', padding: '5rem 0' }}>
+        <section style={{ background: '#151515', borderTop: '1px solid rgba(200,166,70,0.15)', borderBottom: '1px solid rgba(200,166,70,0.15)', padding: '5rem 0' }}>
           <div className="landing-container">
             <div className="row g-5 align-items-stretch">
               
               {/* Student Portal Card */}
               <div className="col-12 col-lg-6">
                 <SectionReveal variant="left">
-                  <div style={{ background: 'rgba(7, 26, 47, 0.8)', border: '1px solid rgba(200, 166, 70, 0.25)', borderRadius: '16px', padding: '2.5rem', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                  <div style={{ background: '#202020', border: '1px solid rgba(200, 166, 70, 0.25)', borderRadius: '16px', padding: '2.5rem', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                     <div>
-                      <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'rgba(56, 189, 248, 0.15)', border: '1px solid rgba(56, 189, 248, 0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#38BDF8', marginBottom: '1.5rem' }}>
+                      <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'rgba(200, 166, 70, 0.15)', border: '1px solid rgba(200, 166, 70, 0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#D8B75C', marginBottom: '1.5rem' }}>
                         <Users size={24} />
                       </div>
-                      <span style={{ fontSize: '0.72rem', fontWeight: '800', letterSpacing: '0.12em', color: '#38BDF8', textTransform: 'uppercase' }}>
+                      <span style={{ fontSize: '0.72rem', fontWeight: '800', letterSpacing: '0.12em', color: '#D8B75C', textTransform: 'uppercase' }}>
                         Student Experience
                       </span>
                       <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', color: '#FFFDF8', marginTop: '0.4rem', marginBottom: '1rem' }}>
@@ -113,7 +113,7 @@ export const PlatformPage = () => {
               {/* Admin Portal Card */}
               <div className="col-12 col-lg-6">
                 <SectionReveal variant="right">
-                  <div style={{ background: 'rgba(7, 26, 47, 0.8)', border: '1px solid rgba(200, 166, 70, 0.25)', borderRadius: '16px', padding: '2.5rem', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                  <div style={{ background: '#202020', border: '1px solid rgba(200, 166, 70, 0.25)', borderRadius: '16px', padding: '2.5rem', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                     <div>
                       <div style={{ width: '48px', height: '48px', borderRadius: '12px', background: 'rgba(200, 166, 70, 0.15)', border: '1px solid rgba(200, 166, 70, 0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#D8B75C', marginBottom: '1.5rem' }}>
                         <ShieldCheck size={24} />
@@ -169,14 +169,14 @@ export const PlatformPage = () => {
 
             <div className="row g-4">
               <div className="col-12 col-md-6">
-                <div style={{ background: '#0B2341', border: '1px solid rgba(200,166,70,0.2)', borderRadius: '12px', padding: '2rem' }}>
+                <div style={{ background: '#151515', border: '1px solid rgba(200,166,70,0.2)', borderRadius: '12px', padding: '2rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#D8B75C', marginBottom: '1rem' }}>
                     <Calculator size={20} />
                     <span style={{ fontSize: '0.8rem', fontWeight: '700', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
                       Payable Amount Formula
                     </span>
                   </div>
-                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '1.1rem', color: '#FFFDF8', background: 'rgba(7,26,47,0.8)', padding: '1rem', borderRadius: '8px', borderLeft: '3px solid #C8A646' }}>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '1.1rem', color: '#FFFDF8', background: 'rgba(10, 10, 10, 0.8)', padding: '1rem', borderRadius: '8px', borderLeft: '3px solid #C8A646' }}>
                     payable_amount = total_amount - scholarship_amount + penalty_amount
                   </div>
                   <p style={{ color: '#9CA9B8', fontSize: '0.85rem', marginTop: '1rem', lineHeight: 1.5, margin: 0 }}>
@@ -186,14 +186,14 @@ export const PlatformPage = () => {
               </div>
 
               <div className="col-12 col-md-6">
-                <div style={{ background: '#0B2341', border: '1px solid rgba(200,166,70,0.2)', borderRadius: '12px', padding: '2rem' }}>
+                <div style={{ background: '#151515', border: '1px solid rgba(200,166,70,0.2)', borderRadius: '12px', padding: '2rem' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#34D399', marginBottom: '1rem' }}>
                     <Database size={20} />
                     <span style={{ fontSize: '0.8rem', fontWeight: '700', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
                       Pending Balance Formula
                     </span>
                   </div>
-                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '1.1rem', color: '#34D399', background: 'rgba(7,26,47,0.8)', padding: '1rem', borderRadius: '8px', borderLeft: '3px solid #34D399' }}>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: '1.1rem', color: '#34D399', background: 'rgba(10, 10, 10, 0.8)', padding: '1rem', borderRadius: '8px', borderLeft: '3px solid #34D399' }}>
                     pending_amount = payable_amount - paid_amount
                   </div>
                   <p style={{ color: '#9CA9B8', fontSize: '0.85rem', marginTop: '1rem', lineHeight: 1.5, margin: 0 }}>

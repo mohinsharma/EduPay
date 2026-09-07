@@ -180,7 +180,7 @@ export const ReportsAnalyticsPage = () => {
                       style={{
                         width: '100%',
                         height: `${Math.min(100, Math.round((t.collection / 300000) * 100))}%`,
-                        background: 'linear-gradient(180deg, #D8B75C 0%, #0B2341 100%)',
+                        background: 'linear-gradient(180deg, #D8B75C 0%, #151515 100%)',
                         borderRadius: '3px 3px 0 0',
                         marginTop: 'auto'
                       }}
@@ -200,8 +200,8 @@ export const ReportsAnalyticsPage = () => {
       {/* Relational DBMS Integrity Report Card */}
       <div className="card-almond p-4 p-md-5">
         <div className="d-flex align-items-center gap-2 mb-2">
-          <CheckCircle2 size={24} color="#0B2341" />
-          <h4 style={{ fontFamily: 'var(--font-serif)', color: '#0B2341', fontWeight: '700', margin: 0, fontSize: '1.4rem' }}>
+          <CheckCircle2 size={24} color="#151515" />
+          <h4 style={{ fontFamily: 'var(--font-serif)', color: '#151515', fontWeight: '700', margin: 0, fontSize: '1.4rem' }}>
             DBMS Relational Integrity Verification
           </h4>
         </div>
@@ -213,7 +213,7 @@ export const ReportsAnalyticsPage = () => {
           <div className="col-12 col-md-4">
             <div className="p-3 rounded" style={{ background: '#FFF8EE', border: '1px solid rgba(200, 166, 70, 0.4)' }}>
               <div style={{ color: '#6B7C93', fontSize: '0.76rem' }}>Integrity Constraint 1</div>
-              <div style={{ fontWeight: '700', color: '#0B2341' }}>∑ Assigned = ₹7,40,000</div>
+              <div style={{ fontWeight: '700', color: '#151515' }}>∑ Assigned = ₹7,40,000</div>
               <div style={{ fontSize: '0.74rem', color: '#059669' }}>✓ Verified (8 Students)</div>
             </div>
           </div>
@@ -221,7 +221,7 @@ export const ReportsAnalyticsPage = () => {
           <div className="col-12 col-md-4">
             <div className="p-3 rounded" style={{ background: '#FFF8EE', border: '1px solid rgba(200, 166, 70, 0.4)' }}>
               <div style={{ color: '#6B7C93', fontSize: '0.76rem' }}>Integrity Constraint 2</div>
-              <div style={{ fontWeight: '700', color: '#0B2341' }}>∑ Collected = ₹4,68,000</div>
+              <div style={{ fontWeight: '700', color: '#151515' }}>∑ Collected = ₹4,68,000</div>
               <div style={{ fontSize: '0.74rem', color: '#059669' }}>✓ Verified (8 Transactions)</div>
             </div>
           </div>
@@ -229,7 +229,7 @@ export const ReportsAnalyticsPage = () => {
           <div className="col-12 col-md-4">
             <div className="p-3 rounded" style={{ background: '#FFF8EE', border: '1px solid rgba(200, 166, 70, 0.4)' }}>
               <div style={{ color: '#6B7C93', fontSize: '0.76rem' }}>Integrity Constraint 3</div>
-              <div style={{ fontWeight: '700', color: '#0B2341' }}>∑ Pending = ₹2,81,500</div>
+              <div style={{ fontWeight: '700', color: '#151515' }}>∑ Pending = ₹2,81,500</div>
               <div style={{ fontSize: '0.74rem', color: '#059669' }}>✓ Verified (Net Receivables)</div>
             </div>
           </div>

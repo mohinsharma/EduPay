@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" fill="none">
   <!-- EduPay Italian Renaissance Calligraphic E — Dark Variant -->
-  <rect width="100" height="100" rx="22" fill="#07182D" stroke="#2B384E" stroke-width="2"/>
+  <rect width="100" height="100" rx="22" fill="#0A0A0A" stroke="#2B2B2B" stroke-width="2"/>
   <g fill="#FFFDF8">
     <!-- Calligraphic E: Vertical modulated stem & classical serifs -->
     <path d="M30 26C30 24.5 31.5 24 34 24H44C43.2 26.5 42 29 40 31V69C42 71 43.2 73.5 44 76H34C31.5 76 30 75.5 30 74V26Z" />

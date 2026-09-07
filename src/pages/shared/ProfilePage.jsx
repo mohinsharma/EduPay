@@ -89,7 +89,7 @@ export const ProfilePage = () => {
                     height: '24px',
                     borderRadius: '50%',
                     background: '#10B981',
-                    border: '2px solid #07182D',
+                    border: '2px solid #151515',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',

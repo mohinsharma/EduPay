@@ -9,7 +9,7 @@ export const FinalCTASection = () => {
       className="landing-section position-relative overflow-hidden py-5"
       id="cta"
       style={{
-        background: '#071A2F',
+        background: '#0A0A0A',
         borderTop: '1px solid rgba(200, 166, 70, 0.2)',
         minHeight: '480px',
         display: 'flex',

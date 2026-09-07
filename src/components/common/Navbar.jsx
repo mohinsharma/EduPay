@@ -106,14 +106,15 @@ export const Navbar = ({ onOpenSearch, onOpenNotifications }) => {
       <nav
         style={{
           height: '76px',
-          background: scrolled ? 'rgba(7, 24, 45, 0.95)' : 'rgba(11, 35, 65, 0.98)',
-          backdropFilter: 'blur(16px)',
-          borderBottom: '1px solid rgba(200, 166, 70, 0.22)',
+          background: scrolled ? 'rgba(10, 10, 10, 0.82)' : 'rgba(10, 10, 10, 0.70)',
+          backdropFilter: 'blur(18px) saturate(120%)',
+          WebkitBackdropFilter: 'blur(18px) saturate(120%)',
+          borderBottom: '1px solid rgba(255, 255, 255, 0.12)',
           position: 'sticky',
           top: 0,
           zIndex: 1000,
           transition: 'all 0.3s ease',
-          boxShadow: scrolled ? '0 8px 30px rgba(0, 0, 0, 0.4)' : 'none'
+          boxShadow: scrolled ? '0 8px 32px rgba(0, 0, 0, 0.55)' : '0 4px 20px rgba(0, 0, 0, 0.35)'
         }}
         className="d-flex align-items-center justify-content-between px-3 px-lg-4"
       >
@@ -133,9 +134,9 @@ export const Navbar = ({ onOpenSearch, onOpenNotifications }) => {
               textTransform: 'uppercase',
               padding: '0.25rem 0.65rem',
               borderRadius: '20px',
-              background: isStudent ? 'rgba(56, 189, 248, 0.12)' : 'rgba(200, 166, 70, 0.15)',
-              border: `1px solid ${isStudent ? 'rgba(56, 189, 248, 0.35)' : 'rgba(200, 166, 70, 0.4)'}`,
-              color: isStudent ? '#38BDF8' : '#D8B75C',
+              background: isStudent ? 'rgba(255, 255, 255, 0.08)' : 'rgba(200, 166, 70, 0.15)',
+              border: `1px solid ${isStudent ? 'rgba(255, 255, 255, 0.25)' : 'rgba(200, 166, 70, 0.4)'}`,
+              color: isStudent ? '#FAF9F6' : '#D8B75C',
               display: 'none'
             }}
             className="d-md-flex align-items-center gap-1 hover-lift-sm"
@@ -230,7 +231,7 @@ export const Navbar = ({ onOpenSearch, onOpenNotifications }) => {
             <button
               onClick={() => setUserMenuOpen(!userMenuOpen)}
               style={{
-                background: 'rgba(14, 43, 79, 0.7)',
+                background: 'rgba(255, 255, 255, 0.06)',
                 border: '1px solid rgba(200, 166, 70, 0.25)',
                 borderRadius: '8px',
                 padding: '4px 10px 4px 6px',
@@ -274,11 +275,11 @@ export const Navbar = ({ onOpenSearch, onOpenNotifications }) => {
                   top: 'calc(100% + 10px)',
                   right: 0,
                   width: '240px',
-                  background: '#07182D',
+                  background: '#151515',
                   border: '1px solid rgba(200, 166, 70, 0.3)',
                   borderRadius: '10px',
                   padding: '8px',
-                  boxShadow: '0 12px 35px rgba(0, 0, 0, 0.6), 0 0 20px rgba(200, 166, 70, 0.15)',
+                  boxShadow: '0 12px 35px rgba(0, 0, 0, 0.7), 0 0 20px rgba(200, 166, 70, 0.1)',
                   zIndex: 1100
                 }}
               >

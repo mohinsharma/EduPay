@@ -42,7 +42,7 @@ export const PaymentSuccessPage = () => {
         particleCount: 50,
         spread: 60,
         origin: { y: 0.6 },
-        colors: ['#C8A646', '#D8B75C', '#10B981', '#0B2341']
+        colors: ['#C8A646', '#D8B75C', '#10B981', '#151515']
       });
     } catch (e) {
       // Ignored in reduced motion environments
@@ -96,10 +96,10 @@ export const PaymentSuccessPage = () => {
           className="card-almond text-start p-3 p-md-4 mb-4"
           style={{ border: '1px solid rgba(200, 166, 70, 0.4)' }}
         >
-          <div className="d-flex justify-content-between align-items-center pb-3 border-bottom" style={{ borderColor: 'rgba(11, 35, 65, 0.2)' }}>
+          <div className="d-flex justify-content-between align-items-center pb-3 border-bottom" style={{ borderColor: 'rgba(21, 21, 21, 0.15)' }}>
             <div>
               <span style={{ fontSize: '0.74rem', color: '#6B7C93', textTransform: 'uppercase' }}>Amount Paid</span>
-              <div style={{ fontSize: '1.8rem', fontWeight: '800', color: '#0B2341', fontFamily: 'var(--font-mono)' }}>
+              <div style={{ fontSize: '1.8rem', fontWeight: '800', color: '#151515', fontFamily: 'var(--font-mono)' }}>
                 ₹{payment.amount.toLocaleString('en-IN')}
               </div>
             </div>
@@ -108,7 +108,7 @@ export const PaymentSuccessPage = () => {
               <span className="badge-status badge-status-paid" style={{ fontSize: '0.72rem' }}>
                 ✓ {payment.status}
               </span>
-              <div style={{ fontSize: '0.75rem', color: '#0B2341', fontWeight: '700', marginTop: '4px' }}>
+              <div style={{ fontSize: '0.75rem', color: '#151515', fontWeight: '700', marginTop: '4px' }}>
                 {payment.receiptNo}
               </div>
             </div>
@@ -117,22 +117,22 @@ export const PaymentSuccessPage = () => {
           <div className="row g-2 pt-3" style={{ fontSize: '0.84rem' }}>
             <div className="col-6">
               <span style={{ color: '#6B7C93' }}>Transaction ID:</span>
-              <div style={{ fontWeight: '700', color: '#0B2341', fontFamily: 'var(--font-mono)' }}>{payment.id}</div>
+              <div style={{ fontWeight: '700', color: '#151515', fontFamily: 'var(--font-mono)' }}>{payment.id}</div>
             </div>
 
             <div className="col-6">
               <span style={{ color: '#6B7C93' }}>Payment Method:</span>
-              <div style={{ fontWeight: '700', color: '#0B2341' }}>{payment.paymentMethod}</div>
+              <div style={{ fontWeight: '700', color: '#151515' }}>{payment.paymentMethod}</div>
             </div>
 
             <div className="col-6">
               <span style={{ color: '#6B7C93' }}>Date & Time:</span>
-              <div style={{ fontWeight: '600', color: '#0B2341' }}>{payment.paymentDate}</div>
+              <div style={{ fontWeight: '600', color: '#151515' }}>{payment.paymentDate}</div>
             </div>
 
             <div className="col-6">
               <span style={{ color: '#6B7C93' }}>Student:</span>
-              <div style={{ fontWeight: '600', color: '#0B2341' }}>{payment.studentName}</div>
+              <div style={{ fontWeight: '600', color: '#151515' }}>{payment.studentName}</div>
             </div>
           </div>
         </div>

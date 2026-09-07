@@ -125,7 +125,7 @@ export const SearchPalette = ({ isOpen, onClose, onSelectReceipt }) => {
         style={{
           width: '100%',
           maxWidth: '640px',
-          background: '#07182D',
+          background: '#0A0A0A',
           border: '1px solid rgba(200, 166, 70, 0.4)',
           borderRadius: '16px',
           boxShadow: '0 25px 60px rgba(0, 0, 0, 0.7), 0 0 30px rgba(200, 166, 70, 0.2)',
@@ -142,7 +142,7 @@ export const SearchPalette = ({ isOpen, onClose, onSelectReceipt }) => {
             gap: '12px',
             padding: '16px 20px',
             borderBottom: '1px solid rgba(200, 166, 70, 0.2)',
-            background: '#0B2341'
+            background: '#151515'
           }}
         >
           <Search size={20} color="#D8B75C" />
@@ -319,7 +319,7 @@ export const SearchPalette = ({ isOpen, onClose, onSelectReceipt }) => {
         {/* Footer info bar */}
         <div
           style={{
-            background: '#040F1E',
+            background: '#0A0A0A',
             padding: '8px 16px',
             borderTop: '1px solid rgba(200, 166, 70, 0.15)',
             display: 'flex',
@@ -329,8 +329,8 @@ export const SearchPalette = ({ isOpen, onClose, onSelectReceipt }) => {
             color: '#9CA9B8'
           }}
         >
-          <span>Use <kbd style={{ background: '#0B2341', color: '#D8B75C', padding: '1px 5px', borderRadius: '3px' }}>↑</kbd> <kbd style={{ background: '#0B2341', color: '#D8B75C', padding: '1px 5px', borderRadius: '3px' }}>↓</kbd> to navigate</span>
-          <span>Press <kbd style={{ background: '#0B2341', color: '#D8B75C', padding: '1px 5px', borderRadius: '3px' }}>ESC</kbd> to close</span>
+          <span>Use <kbd style={{ background: '#202020', color: '#D8B75C', padding: '1px 5px', borderRadius: '3px' }}>↑</kbd> <kbd style={{ background: '#202020', color: '#D8B75C', padding: '1px 5px', borderRadius: '3px' }}>↓</kbd> to navigate</span>
+          <span>Press <kbd style={{ background: '#202020', color: '#D8B75C', padding: '1px 5px', borderRadius: '3px' }}>ESC</kbd> to close</span>
         </div>
       </div>
     </div>

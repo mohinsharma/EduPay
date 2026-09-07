@@ -40,15 +40,15 @@ export const ToastProvider = ({ children }) => {
       >
         {toasts.map(toast => {
           let borderCol = 'var(--gold-primary)';
-          let bgCol = '#0B2341';
+          let bgCol = '#151515';
           let icon = <CheckCircle2 size={18} color="#34D399" />;
 
           if (toast.type === 'error') {
             borderCol = '#EF4444';
             icon = <AlertCircle size={18} color="#EF4444" />;
           } else if (toast.type === 'info') {
-            borderCol = '#38BDF8';
-            icon = <Info size={18} color="#38BDF8" />;
+            borderCol = 'var(--gold-light)';
+            icon = <Info size={18} color="var(--gold-light)" />;
           }
 
           return (

@@ -2,13 +2,13 @@ import React, { useState } from 'react';
 import { SectionReveal } from '../../../components/common/SectionReveal';
 
 const ecosystemNodes = [
-  { id: 'student',     label: 'STUDENT',     desc: 'Personal fee accounts, payment history, scholarship tracking.', color: '#38BDF8', angle: -90, dist: 160 },
+  { id: 'student',     label: 'STUDENT',     desc: 'Personal fee accounts, payment history, scholarship tracking.', color: '#B3261E', angle: -90, dist: 160 },
   { id: 'admin',       label: 'ADMIN',        desc: 'Complete institutional control, student management, audit trails.', color: '#C8A646', angle: -30, dist: 160 },
   { id: 'payments',    label: 'PAYMENTS',     desc: 'UPI, cards, net banking — instant settlements with receipts.', color: '#34D399', angle: 30,  dist: 160 },
   { id: 'fees',        label: 'FEES',         desc: 'Structured fee architecture with department-wise breakdowns.', color: '#FBBF24', angle: 90,  dist: 160 },
-  { id: 'scholarships',label: 'SCHOLARSHIPS', desc: 'Merit and need-based scholarship grants and fee reductions.', color: '#A78BFA', angle: 150, dist: 160 },
-  { id: 'receipts',    label: 'RECEIPTS',     desc: 'Instant digital receipts — printable, verifiable, DBMS-backed.', color: '#FB923C', angle: 210, dist: 160 },
-  { id: 'reports',     label: 'REPORTS',      desc: 'Live analytics, collection rates, departmental performance.', color: '#F472B6', angle: 270, dist: 160 },
+  { id: 'scholarships',label: 'SCHOLARSHIPS', desc: 'Merit and need-based scholarship grants and fee reductions.', color: '#FAF9F6', angle: 150, dist: 160 },
+  { id: 'receipts',    label: 'RECEIPTS',     desc: 'Instant digital receipts — printable, verifiable, DBMS-backed.', color: '#B8B8B8', angle: 210, dist: 160 },
+  { id: 'reports',     label: 'REPORTS',      desc: 'Live analytics, collection rates, departmental performance.', color: '#D8B75C', angle: 270, dist: 160 },
 ];
 
 const CENTER = { x: 260, y: 260 };
@@ -29,7 +29,7 @@ export const EcosystemSection = () => {
   const activeData = ecosystemNodes.find(n => n.id === activeNode);
 
   return (
-    <section className="ecosystem-section landing-section" id="platform-ecosystem" aria-label="EduPay Ecosystem">
+    <section className="ecosystem-section landing-section" id="platform-ecosystem" aria-label="EduPay Ecosystem" style={{ background: '#0A0A0A' }}>
       <div className="landing-container">
 
         {/* Header */}
@@ -73,7 +73,7 @@ export const EcosystemSection = () => {
                     key={node.id + '-line'}
                     x1={CENTER.x} y1={CENTER.y}
                     x2={pos.x} y2={pos.y}
-                    stroke={isActive ? node.color : 'rgba(200,166,70,0.15)'}
+                    stroke={isActive ? node.color : 'rgba(255,255,255,0.1)'}
                     strokeWidth={isActive ? 1.5 : 0.8}
                     strokeDasharray={isActive ? '0' : '5 4'}
                     opacity={isAny && !isActive ? 0.2 : 1}
@@ -85,7 +85,7 @@ export const EcosystemSection = () => {
               {/* Center node */}
               <g>
                 <circle cx={CENTER.x} cy={CENTER.y} r="52" fill="none" stroke="rgba(200,166,70,0.2)" strokeWidth="1" strokeDasharray="8 5" />
-                <circle cx={CENTER.x} cy={CENTER.y} r="40" fill="#07182D" stroke="rgba(200,166,70,0.45)" strokeWidth="1.5" />
+                <circle cx={CENTER.x} cy={CENTER.y} r="40" fill="#151515" stroke="rgba(200,166,70,0.45)" strokeWidth="1.5" />
                 <text x={CENTER.x} y={CENTER.y - 6} textAnchor="middle" fill="#FFFDF8" fontSize="11" fontFamily="var(--font-display)" fontWeight="700" letterSpacing="1">EDU</text>
                 <text x={CENTER.x} y={CENTER.y + 10} textAnchor="middle" fill="#C8A646" fontSize="11" fontFamily="var(--font-display)" fontWeight="700" letterSpacing="1">PAY</text>
               </g>
@@ -111,8 +111,8 @@ export const EcosystemSection = () => {
                   >
                     <circle
                       cx={pos.x} cy={pos.y} r="30"
-                      fill="rgba(7,24,45,0.8)"
-                      stroke={isActive ? node.color : 'rgba(200,166,70,0.2)'}
+                      fill="#151515"
+                      stroke={isActive ? node.color : '#2B2B2B'}
                       strokeWidth={isActive ? 1.5 : 1}
                       className="eco-node-circle"
                       filter={isActive ? 'url(#ecosystemGlow)' : undefined}
@@ -140,9 +140,9 @@ export const EcosystemSection = () => {
           <SectionReveal variant="right" delay={400} style={{ minWidth: '260px', maxWidth: '340px' }}>
             <div style={{
               padding: '2rem',
-              border: '1px solid rgba(200,166,70,0.15)',
+              border: '1px solid #2B2B2B',
               borderRadius: 'var(--radius-lg)',
-              background: 'rgba(7,24,45,0.5)',
+              background: '#151515',
               minHeight: '200px',
               display: 'flex',
               flexDirection: 'column',

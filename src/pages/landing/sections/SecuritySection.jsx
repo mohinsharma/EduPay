@@ -67,18 +67,18 @@ export const SecuritySection = () => {
                 padding: '2rem',
                 border: '1px solid rgba(200,166,70,0.15)',
                 borderRadius: 'var(--radius-lg)',
-                background: 'rgba(7,24,45,0.4)',
+                background: 'rgba(21, 21, 21, 0.7)',
                 fontFamily: 'var(--font-mono)',
                 fontSize: '0.75rem',
                 lineHeight: 2,
                 color: 'var(--text-dim)'
               }} aria-hidden="true">
                 <div style={{ color: 'var(--gold-primary)', marginBottom: '0.5rem' }}>— SYSTEM LAYERS —</div>
-                <div><span style={{ color: '#38BDF8' }}>01</span> &nbsp;Presentation Layer &nbsp;&nbsp;<span style={{ color: '#34D399' }}>✓</span></div>
-                <div><span style={{ color: '#38BDF8' }}>02</span> &nbsp;Auth &amp; Session Guard &nbsp;<span style={{ color: '#34D399' }}>✓</span></div>
-                <div><span style={{ color: '#38BDF8' }}>03</span> &nbsp;Business Logic &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style={{ color: '#34D399' }}>✓</span></div>
-                <div><span style={{ color: '#38BDF8' }}>04</span> &nbsp;Payment Gateway &nbsp;&nbsp;&nbsp;&nbsp;<span style={{ color: '#34D399' }}>✓</span></div>
-                <div><span style={{ color: '#38BDF8' }}>05</span> &nbsp;DBMS / Ledger &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style={{ color: '#C8A646' }}>ATOMIC</span></div>
+                <div><span style={{ color: 'var(--gold-light)' }}>01</span> &nbsp;Presentation Layer &nbsp;&nbsp;<span style={{ color: '#34D399' }}>✓</span></div>
+                <div><span style={{ color: 'var(--gold-light)' }}>02</span> &nbsp;Auth &amp; Session Guard &nbsp;<span style={{ color: '#34D399' }}>✓</span></div>
+                <div><span style={{ color: 'var(--gold-light)' }}>03</span> &nbsp;Business Logic &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style={{ color: '#34D399' }}>✓</span></div>
+                <div><span style={{ color: 'var(--gold-light)' }}>04</span> &nbsp;Payment Gateway &nbsp;&nbsp;&nbsp;&nbsp;<span style={{ color: '#34D399' }}>✓</span></div>
+                <div><span style={{ color: 'var(--gold-light)' }}>05</span> &nbsp;DBMS / Ledger &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style={{ color: '#C8A646' }}>ATOMIC</span></div>
                 <div style={{ marginTop: '0.5rem', color: '#34D399', fontSize: '0.65rem', letterSpacing: '0.15em' }}>
                   ALL SYSTEMS OPERATIONAL
                 </div>

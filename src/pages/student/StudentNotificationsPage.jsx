@@ -51,7 +51,7 @@ export const StudentNotificationsPage = () => {
         ) : (
           <div className="d-flex flex-column gap-3">
             {userNotifs.map(n => {
-              let icon = <Info size={20} color="#38BDF8" />;
+              let icon = <Info size={20} color="#D8B75C" />;
               let borderColor = 'rgba(200, 166, 70, 0.2)';
               if (n.type === 'ALERT') {
                 icon = <AlertCircle size={20} color="#F59E0B" />;
@@ -66,7 +66,7 @@ export const StudentNotificationsPage = () => {
                   key={n.id}
                   onClick={() => markNotificationRead(n.id)}
                   style={{
-                    background: n.isRead ? 'rgba(7, 24, 45, 0.5)' : 'rgba(20, 58, 99, 0.6)',
+                    background: n.isRead ? '#151515' : '#202020',
                     border: `1px solid ${borderColor}`,
                     borderRadius: '12px',
                     padding: '18px 20px',
@@ -84,7 +84,7 @@ export const StudentNotificationsPage = () => {
                         fontSize: '0.68rem',
                         fontWeight: '700',
                         background: '#C8A646',
-                        color: '#07182D',
+                        color: '#0A0A0A',
                         padding: '2px 8px',
                         borderRadius: '20px'
                       }}

@@ -27,7 +27,7 @@ const connections = [
  */
 export const IntroductionSection = () => {
   return (
-    <section className="landing-section" id="introduction" style={{ background: '#0B2341', borderTop: '1px solid rgba(200,166,70,0.12)', borderBottom: '1px solid rgba(200,166,70,0.12)' }}>
+    <section className="landing-section" id="introduction" style={{ background: '#151515', borderTop: '1px solid rgba(255,255,255,0.08)', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
       <div className="landing-container py-5">
         
         {/* Eyebrow and Headline */}
@@ -45,7 +45,7 @@ export const IntroductionSection = () => {
               marginBottom: '1.75rem'
             }}
           >
-            Financial clarity should be part of the <span style={{ color: '#D8B75C', fontStyle: 'italic' }}>student experience</span>.
+            Financial <span className="red-editorial-reveal active">clarity</span> should be part of the <span style={{ color: '#D8B75C', fontStyle: 'italic' }}>student experience</span>.
           </h2>
           <p
             style={{
@@ -87,8 +87,8 @@ export const IntroductionSection = () => {
               <div
                 key={item.label}
                 style={{
-                  background: 'rgba(7, 26, 47, 0.65)',
-                  border: '1px solid rgba(200, 166, 70, 0.2)',
+                  background: '#1A1A1A',
+                  border: '1px solid #2B2B2B',
                   borderRadius: '12px',
                   padding: '1.5rem',
                   display: 'flex',

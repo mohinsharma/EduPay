@@ -90,7 +90,7 @@ export const DueDatesPage = () => {
                 width: '44px',
                 height: '44px',
                 borderRadius: '10px',
-                background: '#0B2341',
+                background: '#151515',
                 color: '#D8B75C',
                 display: 'flex',
                 alignItems: 'center',
@@ -101,10 +101,10 @@ export const DueDatesPage = () => {
               <Clock size={24} />
             </div>
             <div>
-              <div style={{ fontSize: '0.78rem', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#0B2341' }}>
+              <div style={{ fontSize: '0.78rem', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#151515' }}>
                 Next Financial Milestone
               </div>
-              <h4 style={{ fontFamily: 'var(--font-serif)', color: '#0B2341', margin: '2px 0 4px 0', fontSize: '1.4rem' }}>
+              <h4 style={{ fontFamily: 'var(--font-serif)', color: '#151515', margin: '2px 0 4px 0', fontSize: '1.4rem' }}>
                 Final Semester Dues: 30 September 2026
               </h4>
               <p style={{ color: '#4A5B6E', fontSize: '0.88rem', margin: 0 }}>
@@ -151,9 +151,9 @@ export const DueDatesPage = () => {
                     borderRadius: '50%',
                     background: m.status === 'COMPLETED' || m.status === 'CLEARED'
                       ? '#10B981'
-                      : (m.isNext ? 'var(--gold-gradient)' : '#07182D'),
+                      : (m.isNext ? 'var(--gold-gradient)' : '#151515'),
                     border: `2px solid ${m.isNext ? '#FFFDF8' : (m.status === 'COMPLETED' ? '#10B981' : 'rgba(200, 166, 70, 0.4)')}`,
-                    color: m.status === 'COMPLETED' || m.status === 'CLEARED' ? '#FFF' : (m.isNext ? '#07182D' : '#9CA9B8'),
+                    color: m.status === 'COMPLETED' || m.status === 'CLEARED' ? '#FFF' : (m.isNext ? '#0A0A0A' : '#9CA9B8'),
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',

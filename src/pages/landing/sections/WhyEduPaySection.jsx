@@ -43,7 +43,7 @@ const pillars = [
 
 export const WhyEduPaySection = () => {
   return (
-    <section className="landing-section" id="why-edupay" style={{ background: '#0B2341', borderTop: '1px solid rgba(200,166,70,0.15)', borderBottom: '1px solid rgba(200,166,70,0.15)' }}>
+    <section className="landing-section" id="why-edupay" style={{ background: '#0A0A0A', borderTop: '1px solid rgba(200,166,70,0.15)', borderBottom: '1px solid rgba(200,166,70,0.15)' }}>
       <div className="landing-container py-5">
         
         {/* Header */}
@@ -83,7 +83,7 @@ export const WhyEduPaySection = () => {
             <SectionReveal key={pillar.title} variant="up" delay={idx * 80}>
               <div
                 style={{
-                  background: 'rgba(7, 26, 47, 0.65)',
+                  background: '#151515',
                   border: '1px solid rgba(200, 166, 70, 0.2)',
                   borderRadius: '14px',
                   padding: '1.75rem',

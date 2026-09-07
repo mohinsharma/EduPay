@@ -53,7 +53,7 @@ export const DatabaseIntelligenceSection = () => {
   const [selectedTable, setSelectedTable] = useState(tables[0]);
 
   return (
-    <section className="landing-section" id="database" style={{ background: '#071A2F', borderTop: '1px solid rgba(200,166,70,0.15)', borderBottom: '1px solid rgba(200,166,70,0.15)' }}>
+    <section className="landing-section" id="database" style={{ background: '#0A0A0A', borderTop: '1px solid rgba(200,166,70,0.15)', borderBottom: '1px solid rgba(200,166,70,0.15)' }}>
       <div className="landing-container py-5">
         
         {/* Header */}
@@ -92,7 +92,7 @@ export const DatabaseIntelligenceSection = () => {
           
           {/* Left Table Schema Explorer */}
           <SectionReveal variant="left">
-            <div style={{ background: '#0B2341', border: '1px solid rgba(200,166,70,0.25)', borderRadius: '14px', padding: '1.5rem', boxShadow: '0 15px 35px rgba(0,0,0,0.4)' }}>
+            <div style={{ background: '#151515', border: '1px solid rgba(200,166,70,0.25)', borderRadius: '14px', padding: '1.5rem', boxShadow: '0 15px 35px rgba(0,0,0,0.4)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(200,166,70,0.15)', paddingBottom: '1rem', marginBottom: '1.25rem' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#D8B75C', fontSize: '0.85rem', fontWeight: '700', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
                   <Database size={18} />
@@ -112,7 +112,7 @@ export const DatabaseIntelligenceSection = () => {
                       key={tbl.id}
                       onClick={() => setSelectedTable(tbl)}
                       style={{
-                        background: isSelected ? 'rgba(200, 166, 70, 0.15)' : 'rgba(7, 26, 47, 0.6)',
+                        background: isSelected ? 'rgba(200, 166, 70, 0.15)' : 'rgba(32, 32, 32, 0.6)',
                         border: `1px solid ${isSelected ? '#C8A646' : 'rgba(200, 166, 70, 0.12)'}`,
                         borderRadius: '8px',
                         padding: '1rem',
@@ -143,7 +143,7 @@ export const DatabaseIntelligenceSection = () => {
 
           {/* Right Selected Table Detail & Flow */}
           <SectionReveal variant="right" delay={150}>
-            <div style={{ background: '#0B2341', border: '1px solid rgba(200,166,70,0.25)', borderRadius: '14px', padding: '1.75rem', boxShadow: '0 15px 35px rgba(0,0,0,0.4)', minHeight: '380px' }}>
+            <div style={{ background: '#151515', border: '1px solid rgba(200,166,70,0.25)', borderRadius: '14px', padding: '1.75rem', boxShadow: '0 15px 35px rgba(0,0,0,0.4)', minHeight: '380px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '1rem' }}>
                 <span style={{ fontFamily: 'var(--font-mono)', fontSize: '1.25rem', fontWeight: '800', color: '#D8B75C' }}>
                   {selectedTable.name}
@@ -166,13 +166,13 @@ export const DatabaseIntelligenceSection = () => {
                   <div
                     key={idx}
                     style={{
-                      background: 'rgba(7, 26, 47, 0.8)',
+                      background: 'rgba(32, 32, 32, 0.8)',
                       border: '1px solid rgba(200, 166, 70, 0.15)',
                       padding: '0.65rem 1rem',
                       borderRadius: '6px',
                       fontFamily: 'var(--font-mono)',
                       fontSize: '0.82rem',
-                      color: k.startsWith('PK') ? '#D8B75C' : k.startsWith('FK') ? '#38BDF8' : '#34D399',
+                      color: k.startsWith('PK') ? '#D8B75C' : k.startsWith('FK') ? '#FAF9F6' : '#34D399',
                       display: 'flex',
                       alignItems: 'center',
                       gap: '8px'
@@ -185,7 +185,7 @@ export const DatabaseIntelligenceSection = () => {
               </div>
 
               {/* Formula Callout */}
-              <div style={{ background: 'rgba(7, 26, 47, 0.95)', borderLeft: '3px solid #C8A646', padding: '1rem', borderRadius: '0 8px 8px 0' }}>
+              <div style={{ background: 'rgba(10, 10, 10, 0.95)', borderLeft: '3px solid #C8A646', padding: '1rem', borderRadius: '0 8px 8px 0' }}>
                 <div style={{ fontSize: '0.7rem', color: '#9CA9B8', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '4px' }}>
                   Mathematical Invariant
                 </div>
@@ -212,7 +212,7 @@ export const DatabaseIntelligenceSection = () => {
               <div
                 key={item.label}
                 style={{
-                  background: 'rgba(11, 35, 65, 0.5)',
+                  background: 'rgba(21, 21, 21, 0.8)',
                   border: '1px solid rgba(200, 166, 70, 0.15)',
                   borderRadius: '10px',
                   padding: '1.25rem',

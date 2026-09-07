@@ -30,8 +30,8 @@ export const LandingPage = () => {
   };
 
   return (
-    <div className="landing-page-root" style={{ background: '#071A2F', color: '#FFFDF8', position: 'relative', overflowX: 'hidden' }}>
-      {/* Intro Loading Sequence */}
+    <div className="landing-page-root" style={{ background: '#0A0A0A', color: '#FFFDF8', position: 'relative', overflowX: 'hidden' }}>
+      {/* Scroll progress indicator */}
       {showLoadingScreen && <LoadingScreen onComplete={handleLoadingComplete} />}
 
       {/* Thin Gold Scroll Progress Bar */}

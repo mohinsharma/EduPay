@@ -89,7 +89,7 @@ export const AboutPage = () => {
 
         <div className="col-12 col-md-6 col-lg-3">
           <div className="card-navy p-4 h-100 hover-lift">
-            <div style={{ width: '44px', height: '44px', borderRadius: '10px', background: 'rgba(56, 189, 248, 0.15)', border: '1px solid #38BDF8', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#38BDF8', marginBottom: '16px' }}>
+            <div style={{ width: '44px', height: '44px', borderRadius: '10px', background: 'rgba(200, 166, 70, 0.15)', border: '1px solid #C8A646', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#D8B75C', marginBottom: '16px' }}>
               <Layers size={22} />
             </div>
             <h5 className="editorial-heading mb-2" style={{ fontSize: '1.2rem' }}>
@@ -120,7 +120,7 @@ export const AboutPage = () => {
 
   if (!isAuthenticated) {
     return (
-      <div style={{ background: '#071A2F', color: '#FFFDF8', minHeight: '100vh' }}>
+      <div style={{ background: '#0A0A0A', color: '#FFFDF8', minHeight: '100vh' }}>
         <LandingNavbar />
         <main style={{ paddingTop: '80px' }}>
           {content}
