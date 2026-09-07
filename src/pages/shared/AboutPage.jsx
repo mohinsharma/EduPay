@@ -9,11 +9,17 @@ import {
   Sparkles,
   ArrowRight
 } from 'lucide-react';
+import { useAuth } from '../../context/AuthContext';
+import { LandingNavbar } from '../../components/landing/LandingNavbar';
+import { LandingFooter } from '../landing/sections/LandingFooter';
 import { PageHeader } from '../../components/common/PageHeader';
+import { SectionReveal } from '../../components/common/SectionReveal';
 
 export const AboutPage = () => {
-  return (
-    <div className="container-xl py-4 py-lg-5">
+  const { isAuthenticated } = useAuth();
+
+  const content = (
+    <div className="container-xl py-4 py-lg-5" style={{ minHeight: '80vh' }}>
       <PageHeader
         title="About EDUPAY Platform Architecture"
         subtitle="Next-generation university DBMS and frontend financial governance prototype"
@@ -39,12 +45,22 @@ export const AboutPage = () => {
         <p style={{ color: '#CBD5E1', fontSize: '1.05rem', lineHeight: 1.6, maxWidth: '800px' }}>
           <strong>EDUPAY</strong> is a centralized university fee-management prototype designed to connect Students, Administrators, Payment Gateways, and Relational Database Systems. Developed as a competition-grade DBMS + React.js project, it transforms conventional college ERPs into an editorial, transparent, and instantaneous financial platform.
         </p>
+
+        <div className="d-flex flex-wrap gap-3 mt-4">
+          <Link to="/platform" className="btn-hero-primary" style={{ padding: '0.65rem 1.5rem', fontSize: '0.88rem' }}>
+            <span>Explore Platform</span>
+            <ArrowRight size={15} />
+          </Link>
+          <Link to="/security" className="btn-hero-secondary" style={{ padding: '0.65rem 1.5rem', fontSize: '0.88rem', textDecoration: 'none' }}>
+            <span>Security & DBMS</span>
+          </Link>
+        </div>
       </div>
 
       {/* 4 Pillars Grid */}
       <div className="row g-4 mb-5">
         <div className="col-12 col-md-6 col-lg-3">
-          <div className="card-navy p-4 h-100">
+          <div className="card-navy p-4 h-100 hover-lift">
             <div style={{ width: '44px', height: '44px', borderRadius: '10px', background: 'rgba(200, 166, 70, 0.15)', border: '1px solid #C8A646', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#D8B75C', marginBottom: '16px' }}>
               <Database size={22} />
             </div>
@@ -58,7 +74,7 @@ export const AboutPage = () => {
         </div>
 
         <div className="col-12 col-md-6 col-lg-3">
-          <div className="card-navy p-4 h-100">
+          <div className="card-navy p-4 h-100 hover-lift">
             <div style={{ width: '44px', height: '44px', borderRadius: '10px', background: 'rgba(16, 185, 129, 0.15)', border: '1px solid #10B981', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#34D399', marginBottom: '16px' }}>
               <ShieldCheck size={22} />
             </div>
@@ -72,7 +88,7 @@ export const AboutPage = () => {
         </div>
 
         <div className="col-12 col-md-6 col-lg-3">
-          <div className="card-navy p-4 h-100">
+          <div className="card-navy p-4 h-100 hover-lift">
             <div style={{ width: '44px', height: '44px', borderRadius: '10px', background: 'rgba(56, 189, 248, 0.15)', border: '1px solid #38BDF8', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#38BDF8', marginBottom: '16px' }}>
               <Layers size={22} />
             </div>
@@ -86,7 +102,7 @@ export const AboutPage = () => {
         </div>
 
         <div className="col-12 col-md-6 col-lg-3">
-          <div className="card-navy p-4 h-100">
+          <div className="card-navy p-4 h-100 hover-lift">
             <div style={{ width: '44px', height: '44px', borderRadius: '10px', background: 'rgba(200, 166, 70, 0.15)', border: '1px solid #C8A646', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#D8B75C', marginBottom: '16px' }}>
               <Award size={22} />
             </div>
@@ -101,4 +117,20 @@ export const AboutPage = () => {
       </div>
     </div>
   );
+
+  if (!isAuthenticated) {
+    return (
+      <div style={{ background: '#071A2F', color: '#FFFDF8', minHeight: '100vh' }}>
+        <LandingNavbar />
+        <main style={{ paddingTop: '80px' }}>
+          {content}
+        </main>
+        <LandingFooter />
+      </div>
+    );
+  }
+
+  return content;
 };
+
+export default AboutPage;

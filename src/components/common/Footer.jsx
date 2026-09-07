@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, Lock, Award, Heart } from 'lucide-react';
+import { EduPayLogo } from './EduPayLogo';
 
 export const Footer = () => {
   return (
@@ -17,27 +18,8 @@ export const Footer = () => {
       <div className="container-xl">
         <div className="row g-4 mb-4">
           <div className="col-12 col-md-5">
-            <div className="d-flex align-items-center gap-2 mb-2">
-              <div
-                style={{
-                  width: '32px',
-                  height: '32px',
-                  borderRadius: '8px',
-                  background: 'linear-gradient(135deg, #07182D 0%, #143A63 100%)',
-                  border: '1px solid #C8A646',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  color: '#D8B75C',
-                  fontWeight: '700',
-                  fontSize: '1.1rem'
-                }}
-              >
-                E
-              </div>
-              <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: '800', letterSpacing: '0.08em', color: '#FFFDF8' }}>
-                EDU<span style={{ color: '#C8A646' }}>PAY</span>
-              </span>
+            <div className="mb-2">
+              <EduPayLogo variant="dark" size="sm" isLink={true} />
             </div>
             <p style={{ fontSize: '0.88rem', maxWidth: '380px', lineHeight: 1.6, color: '#9CA9B8' }}>
               Next-generation university fee & payment governance system. Delivering real-time transparency, automated reconciliation, and seamless student checkout.

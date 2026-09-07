@@ -75,17 +75,22 @@ export const HeroSection = () => {
 
             {/* CTAs */}
             <div className="hero-ctas">
-              <Link to="/login" className="btn-hero-primary" id="hero-explore-btn">
-                Explore EduPay <ArrowRight size={16} />
-              </Link>
               <button
-                onClick={() => document.getElementById('platform')?.scrollIntoView({ behavior: 'smooth' })}
-                className="btn-hero-secondary"
-                id="hero-platform-btn"
-                style={{ cursor: 'pointer' }}
+                onClick={() => document.getElementById('introduction')?.scrollIntoView({ behavior: 'smooth' })}
+                className="btn-hero-primary"
+                id="hero-explore-btn"
+                style={{ cursor: 'pointer', border: 'none' }}
               >
-                View Platform
+                <span>Explore EduPay</span> <ArrowRight size={16} />
               </button>
+              <Link
+                to="/login"
+                className="btn-hero-secondary"
+                id="hero-login-btn"
+                style={{ textDecoration: 'none' }}
+              >
+                Login
+              </Link>
             </div>
 
             {/* Stats row */}

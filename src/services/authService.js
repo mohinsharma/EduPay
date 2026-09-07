@@ -48,17 +48,7 @@ export const authService = {
     } catch (e) {
       console.error('Failed to parse auth token', e);
     }
-    // Default demo session for immediate exploration
-    return {
-      id: 'STU1001',
-      rollNo: 'CS2024001',
-      name: 'Aarav Sharma',
-      email: 'aarav.sharma@apexuniv.edu',
-      role: 'student',
-      course: 'Computer Science & Engineering',
-      semester: 6,
-      avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80'
-    };
+    return null;
   },
 
   switchRole: (role) => {

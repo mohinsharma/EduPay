@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 import {
   Eye,
   EyeOff,
@@ -15,11 +15,13 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
+import { EduPayLogo } from '../../components/common/EduPayLogo';
 
 export const LoginPage = () => {
   const { login, isLoading } = useAuth();
   const { addToast } = useToast();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [role, setRole] = useState('student'); // 'student' | 'admin'
   const [email, setEmail] = useState('aarav.sharma@apexuniv.edu');
@@ -27,6 +29,8 @@ export const LoginPage = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [errorMsg, setErrorMsg] = useState('');
+
+  const fromPath = location.state?.from?.pathname;
 
   const handleRoleChange = (newRole) => {
     setRole(newRole);
@@ -44,10 +48,12 @@ export const LoginPage = () => {
     try {
       const user = await login(email, password, role);
       addToast(`Welcome back, ${user.name}!`);
-      if (role === 'admin') {
-        navigate('/admin/dashboard');
+      if (fromPath && ((role === 'admin' && fromPath.startsWith('/admin')) || (role === 'student' && fromPath.startsWith('/student')))) {
+        navigate(fromPath, { replace: true });
+      } else if (role === 'admin') {
+        navigate('/admin/dashboard', { replace: true });
       } else {
-        navigate('/student/dashboard');
+        navigate('/student/dashboard', { replace: true });
       }
     } catch (err) {
       setErrorMsg(err.message || 'Invalid credentials. Please try again.');
@@ -60,7 +66,11 @@ export const LoginPage = () => {
     try {
       const user = await login(demoEmail, 'demo123', demoRole);
       addToast(`Logged in as ${user.name} (${demoRole.toUpperCase()})`);
-      navigate(demoRole === 'admin' ? '/admin/dashboard' : '/student/dashboard');
+      if (fromPath && ((demoRole === 'admin' && fromPath.startsWith('/admin')) || (demoRole === 'student' && fromPath.startsWith('/student')))) {
+        navigate(fromPath, { replace: true });
+      } else {
+        navigate(demoRole === 'admin' ? '/admin/dashboard' : '/student/dashboard', { replace: true });
+      }
     } catch (err) {
       setErrorMsg(err.message);
     }
@@ -106,35 +116,9 @@ export const LoginPage = () => {
           className="anim-float-rev"
         />
 
-        {/* Top Branding */}
-        <div className="d-flex align-items-center gap-2 mb-4" style={{ zIndex: 2 }}>
-          <div
-            style={{
-              width: '44px',
-              height: '44px',
-              borderRadius: '10px',
-              background: '#07182D',
-              border: '1.5px solid #C8A646',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#D8B75C',
-              fontSize: '1.5rem',
-              fontWeight: '700',
-              fontFamily: 'var(--font-serif)',
-              boxShadow: '0 0 20px rgba(200, 166, 70, 0.3)'
-            }}
-          >
-            E
-          </div>
-          <div>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.4rem', fontWeight: '800', letterSpacing: '0.08em', color: '#FFFDF8' }}>
-              EDU<span style={{ color: '#C8A646' }}>PAY</span>
-            </div>
-            <div style={{ fontSize: '0.65rem', letterSpacing: '0.15em', color: '#9CA9B8', textTransform: 'uppercase', marginTop: '-4px' }}>
-              Apex University
-            </div>
-          </div>
+        {/* Top Branding — Italian Renaissance E Logo (Clicks to /) */}
+        <div className="mb-4" style={{ zIndex: 2 }}>
+          <EduPayLogo variant="dark" size="lg" isLink={true} />
         </div>
 
         {/* Center Editorial Manifesto */}

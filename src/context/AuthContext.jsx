@@ -5,7 +5,7 @@ const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
   const [currentUser, setCurrentUser] = useState(() => authService.getCurrentUser());
-  const [isAuthenticated, setIsAuthenticated] = useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState(() => Boolean(authService.getCurrentUser()));
   const [isLoading, setIsLoading] = useState(false);
 
   const login = async (email, password, role = 'student') => {

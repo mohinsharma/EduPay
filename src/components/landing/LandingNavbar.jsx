@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, LogIn } from 'lucide-react';
+import { EduPayLogo } from '../common/EduPayLogo';
 
 /**
  * LandingNavbar — Minimal premium navigation for the landing page.
@@ -35,15 +36,10 @@ export const LandingNavbar = () => {
   return (
     <>
       <nav className={`landing-nav${scrolled ? ' scrolled' : ''}`} role="navigation" aria-label="Main navigation">
-        {/* Brand */}
-        <Link
-          to="/"
-          className="landing-nav-brand"
-          style={{ flexShrink: 0, marginRight: '2.5rem' }}
-          aria-label="EduPay home"
-        >
-          EDU<span>PAY</span>
-        </Link>
+        {/* Brand — Italian Renaissance E Logo */}
+        <div style={{ flexShrink: 0, marginRight: '2.5rem' }}>
+          <EduPayLogo variant="dark" size="md" isLink={true} />
+        </div>
 
         {/* Center links — desktop */}
         <ul className="landing-nav-links" style={{ flex: 1 }}>

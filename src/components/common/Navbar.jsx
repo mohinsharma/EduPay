@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useData } from '../../context/DataContext';
+import { EduPayLogo } from './EduPayLogo';
 
 export const Navbar = ({ onOpenSearch, onOpenNotifications }) => {
   const { currentUser, role, isStudent, isAdmin, switchRole, logout } = useAuth();
@@ -116,38 +117,9 @@ export const Navbar = ({ onOpenSearch, onOpenNotifications }) => {
         }}
         className="d-flex align-items-center justify-content-between px-3 px-lg-4"
       >
-        {/* Left: EDUPAY Brand */}
+        {/* Left: EDUPAY Brand (Clicks to / landing page) */}
         <div className="d-flex align-items-center gap-3">
-          <Link
-            to={isStudent ? '/student/dashboard' : '/admin/dashboard'}
-            className="text-decoration-none d-flex align-items-center gap-2"
-          >
-            <div
-              style={{
-                width: '40px',
-                height: '40px',
-                borderRadius: '10px',
-                background: 'linear-gradient(135deg, #07182D 0%, #143A63 100%)',
-                border: '1.5px solid #C8A646',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                boxShadow: '0 0 15px rgba(200, 166, 70, 0.25)'
-              }}
-            >
-              <span style={{ fontFamily: 'var(--font-serif)', fontSize: '1.4rem', fontWeight: '700', color: '#D8B75C' }}>
-                E
-              </span>
-            </div>
-            <div>
-              <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem', fontWeight: '800', letterSpacing: '0.08em', color: '#FFFDF8' }}>
-                EDU<span style={{ color: '#C8A646' }}>PAY</span>
-              </div>
-              <div style={{ fontSize: '0.65rem', letterSpacing: '0.15em', color: '#9CA9B8', textTransform: 'uppercase', marginTop: '-4px' }}>
-                Apex University
-              </div>
-            </div>
-          </Link>
+          <EduPayLogo variant="dark" size="md" isLink={true} hideWordmarkOnMobile={true} />
 
           {/* Current Role Indicator Pill */}
           <div

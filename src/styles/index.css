@@ -1430,3 +1430,52 @@ body {
     color: #111 !important;
   }
 }
+
+/* Hover Lift Utility */
+.hover-lift {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(200, 166, 70, 0.1);
+  border-color: rgba(200, 166, 70, 0.45) !important;
+}
+
+/* ==========================================================================
+   EDUPAY LOGO — ITALIAN RENAISSANCE BRAND IDENTITY & HOVER
+   ========================================================================== */
+.edupay-logo-link {
+  transition: opacity 0.2s ease;
+  border-radius: var(--radius-sm);
+}
+
+.edupay-logo-link:focus-visible {
+  outline: 2px solid var(--gold-primary);
+  outline-offset: 4px;
+}
+
+.edupay-logo-link:hover .edupay-logo-box {
+  transform: scale(1.03);
+  box-shadow: 0 0 20px rgba(200, 166, 70, 0.4);
+  border-color: rgba(200, 166, 70, 0.55);
+}
+
+.edupay-logo-link:active .edupay-logo-box {
+  transform: scale(0.98);
+}
+
+@keyframes logoStrokeReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.edupay-logo-animated-e {
+  animation: logoStrokeReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}

@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
+import { EduPayLogo } from '../../components/common/EduPayLogo';
 
 export const SignupPage = () => {
   const { signup, isLoading } = useAuth();
@@ -60,28 +61,8 @@ export const SignupPage = () => {
           borderRight: '1px solid rgba(200, 166, 70, 0.25)'
         }}
       >
-        <div className="d-flex align-items-center gap-2 mb-4">
-          <div
-            style={{
-              width: '40px',
-              height: '40px',
-              borderRadius: '10px',
-              background: '#07182D',
-              border: '1.5px solid #C8A646',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: '#D8B75C',
-              fontSize: '1.3rem',
-              fontWeight: '700',
-              fontFamily: 'var(--font-serif)'
-            }}
-          >
-            E
-          </div>
-          <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.35rem', fontWeight: '800', letterSpacing: '0.08em', color: '#FFFDF8' }}>
-            EDU<span style={{ color: '#C8A646' }}>PAY</span>
-          </div>
+        <div className="mb-4">
+          <EduPayLogo variant="dark" size="md" isLink={true} />
         </div>
 
         <div className="my-auto py-4">
