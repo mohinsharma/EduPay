@@ -16,10 +16,20 @@
     "db:setup": "mysql -u root -p < database/schema.sql && mysql -u root -p < database/seed.sql"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.3",
     "bootstrap": "^5.3.3",
     "canvas-confetti": "^1.9.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
     "jspdf": "^4.2.1",
+    "jsonwebtoken": "^9.0.2",
     "lucide-react": "^0.439.0",
+    "morgan": "^1.10.0",
+    "mysql2": "^3.12.0",
+    "qrcode": "^1.5.4",
+    "razorpay": "^2.9.5",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.26.2"
