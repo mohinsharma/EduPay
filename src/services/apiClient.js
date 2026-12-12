@@ -1,4 +1,5 @@
 const TOKEN_KEY = 'edupay_token';
+const API_BASE = (import.meta.env.VITE_API_URL || '/api').replace(/\/$/, '');
 
 export function getAuthToken() {
   return localStorage.getItem(TOKEN_KEY) || '';
@@ -22,7 +23,7 @@ async function apiRequest(path, options = {}) {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const res = await fetch(`/api${path}`, {
+  const res = await fetch(`${API_BASE}${path}`, {
     ...options,
     headers,
   });
