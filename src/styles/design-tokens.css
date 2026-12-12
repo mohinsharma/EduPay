@@ -1,0 +1,138 @@
+:root {
+  /* ==========================================================================
+     EDUPAY EDITORIAL COLOR SYSTEM
+     Black + Charcoal + Graphite + Grey + Ivory + White + Controlled Red Accent
+     STRICTLY NO BLUE
+     ========================================================================== */
+
+  /* Black & Charcoal Tones */
+  --bg-deep: #0A0A0A;
+  --bg-midnight: #000000;
+  --bg-dark-base: #0A0A0A;
+  --bg-dark-navy: #151515;
+  --bg-dark-secondary: #1A1A1A;
+  --bg-dark-card: #151515;
+  --bg-dark-card-hover: #202020;
+  --bg-dark-subtle: #2B2B2B;
+  --bg-research: #151515;
+  --bg-charcoal: #151515;
+  --bg-graphite: #2B2B2B;
+
+  /* Red Accents — Controlled editorial emphasis */
+  --red-accent: #B3261E;
+  --red-deep: #8E1B16;
+  --red-subtle: rgba(179, 38, 30, 0.15);
+  --red-glow: rgba(179, 38, 30, 0.35);
+  --red-border: rgba(179, 38, 30, 0.35);
+
+  /* Gold Accents — restrained */
+  --gold-primary: #C8A646;
+  --gold-light: #D8B75C;
+  --gold-soft: #E5C87A;
+  --gold-dark: #9A7B2C;
+  --gold-antique: #A98A3A;
+  --gold-glow: rgba(200, 166, 70, 0.15);
+  --gold-glow-heavy: rgba(200, 166, 70, 0.3);
+  --gold-gradient: linear-gradient(135deg, #D8B75C 0%, #C8A646 50%, #A8862F 100%);
+  --gold-gradient-hover: linear-gradient(135deg, #E6C870 0%, #D8B75C 50%, #B89337 100%);
+  --gold-border: rgba(200, 166, 70, 0.25);
+  --gold-border-subtle: rgba(200, 166, 70, 0.12);
+  --gold-line: rgba(200, 166, 70, 0.4);
+
+  /* Light Editorial Surfaces */
+  --surface-almond: #FAF9F6;
+  --surface-bisque: #F2F2F0;
+  --surface-almond-soft: #FAF9F6;
+  --surface-bisque-card: #FFFFFF;
+  --surface-paper: #F2F2F0;
+  --surface-ivory: #FFFFF0;
+  --surface-border: #E2E8F0;
+
+  /* Text Colors */
+  --text-white: #FFFFFF;
+  --text-light: #F2F2F0;
+  --text-ivory: #FFFFF0;
+  --text-muted: #B8B8B8;
+  --text-muted-dark: #888888;
+  --text-dim: #666666;
+  --text-dark: #0A0A0A;
+  --text-dark-body: #151515;
+  --text-dark-muted: #4A4A4A;
+  --text-dark-secondary: #666666;
+  --text-gold: #D8B75C;
+  --text-red: #B3261E;
+
+  /* State Colors */
+  --success-emerald: #10B981;
+  --success-bg: rgba(16, 185, 129, 0.12);
+  --success-border: rgba(16, 185, 129, 0.3);
+  --warning-amber: #F59E0B;
+  --warning-bg: rgba(245, 158, 11, 0.12);
+  --warning-border: rgba(245, 158, 11, 0.3);
+  --error-crimson: #B3261E;
+  --error-bg: rgba(179, 38, 30, 0.12);
+  --error-border: rgba(179, 38, 30, 0.3);
+  --info-neutral: #E2E8F0;
+  --info-bg: rgba(255, 255, 255, 0.08);
+  --info-border: rgba(255, 255, 255, 0.2);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  --font-display: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Landing Typography Scale — clamp() */
+  --text-hero: clamp(3rem, 8vw, 7.5rem);
+  --text-display: clamp(2.5rem, 5vw, 5rem);
+  --text-section: clamp(2rem, 4vw, 3.75rem);
+  --text-subsection: clamp(1.5rem, 3vw, 2.5rem);
+  --text-body-lg: clamp(1rem, 1.5vw, 1.25rem);
+
+  /* Spatial Scale & Radius */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Landing Spacing */
+  --section-gap: clamp(80px, 12vw, 160px);
+  --section-gap-sm: clamp(48px, 7vw, 96px);
+  --container-pad: clamp(20px, 5vw, 80px);
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+  --shadow-xl: 0 32px 80px rgba(0, 0, 0, 0.8);
+  --shadow-gold: 0 8px 30px rgba(200, 166, 70, 0.2);
+  --shadow-red: 0 8px 30px rgba(179, 38, 30, 0.25);
+  --shadow-inner-gold: inset 0 1px 1px rgba(255, 255, 255, 0.15), inset 0 -1px 2px rgba(0, 0, 0, 0.5);
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-smooth: 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-editorial: 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-cinematic: 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reduced-motion="true"] {
+  --transition-fast: 0ms !important;
+  --transition-normal: 0ms !important;
+  --transition-smooth: 0ms !important;
+  --transition-editorial: 0ms !important;
+  --transition-cinematic: 0ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms !important;
+    --transition-normal: 0ms !important;
+    --transition-smooth: 0ms !important;
+    --transition-editorial: 0ms !important;
+    --transition-cinematic: 0ms !important;
+  }
+}

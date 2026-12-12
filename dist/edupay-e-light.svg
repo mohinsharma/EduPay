@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" fill="none">
+  <!-- EduPay Italian Renaissance Calligraphic E — Light Variant -->
+  <rect width="100" height="100" rx="22" fill="#FAF9F6" stroke="#E2E8F0" stroke-width="2"/>
+  <g fill="#0A0A0A">
+    <!-- Calligraphic E: Vertical modulated stem & classical serifs -->
+    <path d="M30 26C30 24.5 31.5 24 34 24H44C43.2 26.5 42 29 40 31V69C42 71 43.2 73.5 44 76H34C31.5 76 30 75.5 30 74V26Z" />
+    
+    <!-- Upper Renaissance sweeping arm & graceful calligraphic flourish -->
+    <path d="M38 24C44 24 55 23.5 64 27C69.5 29.2 73 33.5 71 37.5C69.2 41 64.5 40.5 62.5 37C60.5 33.5 56.5 30.5 49 30.5H38V24Z" />
+    
+    <!-- Central classical Renaissance crossbar with sharp calligraphic diamond terminal -->
+    <path d="M38 47.5H54C58 47.5 61.5 46 63 49C61.5 52 58 50.5 54 50.5H38V47.5Z" />
+    
+    <!-- Lower sweeping Italian calligraphic base curve and flourish -->
+    <path d="M38 69.5H52C61 69.5 67 72 72 67C73.5 65.5 75 67 74.5 69C73.5 73.5 67 76 56 76C46 76 40 76 38 76V69.5Z" />
+    
+    <!-- Delicate calligraphic accent dot -->
+    <circle cx="70" cy="30" r="2.2" fill="#0A0A0A"/>
+  </g>
+</svg>
