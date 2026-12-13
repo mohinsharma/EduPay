@@ -57,14 +57,16 @@ export const StudentManagementPage = () => {
 
   // Filtered List
   const filteredStudents = students.filter(s => {
+    const q = searchQuery.toLowerCase();
     const matchesSearch =
-      s.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      s.rollNo.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      s.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      s.id.toLowerCase().includes(searchQuery.toLowerCase());
+      String(s.name || '').toLowerCase().includes(q) ||
+      String(s.rollNo || '').toLowerCase().includes(q) ||
+      String(s.email || '').toLowerCase().includes(q) ||
+      String(s.id || '').toLowerCase().includes(q);
 
+    const status = s.feeStatus || s.paymentStatus || (Number(s.pendingAmount || 0) <= 0 ? 'PAID' : Number(s.paidAmount || 0) > 0 ? 'PARTIAL' : 'PENDING');
     const matchesCourse = filterCourse === 'ALL' || s.courseCode === filterCourse;
-    const matchesStatus = filterStatus === 'ALL' || s.feeStatus === filterStatus;
+    const matchesStatus = filterStatus === 'ALL' || status === filterStatus;
 
     return matchesSearch && matchesCourse && matchesStatus;
   });
@@ -200,8 +202,14 @@ export const StudentManagementPage = () => {
                   </td>
                 </tr>
               ) : (
-                filteredStudents.map((s) => (
-                  <tr key={s.id} style={{ opacity: s.isActive ? 1 : 0.6 }}>
+                filteredStudents.map((s) => {
+                  const payable = Number(s.payableAmount ?? s.totalFee ?? 0);
+                  const paid = Number(s.paidAmount ?? 0);
+                  const pending = Number(s.pendingAmount ?? Math.max(0, payable - paid));
+                  const status = s.feeStatus || s.paymentStatus || (pending <= 0 ? 'PAID' : paid > 0 ? 'PARTIAL' : 'PENDING');
+                  const isActive = s.isActive !== undefined ? s.isActive : (s.status || 'Active') === 'Active';
+                  return (
+                  <tr key={s.id} style={{ opacity: isActive ? 1 : 0.6 }}>
                     <td style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: '#9CA9B8' }}>
                       {s.id}
                     </td>
@@ -219,30 +227,30 @@ export const StudentManagementPage = () => {
                     </td>
                     <td>
                       <div style={{ fontWeight: '500' }}>{s.courseCode}</div>
-                      <div style={{ fontSize: '0.74rem', color: '#9CA9B8' }}>Sem {s.semester} (Sec {s.section})</div>
+                      <div style={{ fontSize: '0.74rem', color: '#9CA9B8' }}>Sem {s.semester} (Sec {s.section || 'A'})</div>
                     </td>
                     <td style={{ fontFamily: 'var(--font-mono)', fontWeight: '600' }}>
-                      ₹{s.payableAmount.toLocaleString('en-IN')}
+                      ₹{payable.toLocaleString('en-IN')}
                     </td>
                     <td style={{ fontFamily: 'var(--font-mono)', color: '#34D399', fontWeight: '700' }}>
-                      ₹{s.paidAmount.toLocaleString('en-IN')}
+                      ₹{paid.toLocaleString('en-IN')}
                     </td>
-                    <td style={{ fontFamily: 'var(--font-mono)', color: s.pendingAmount > 0 ? '#FBBF24' : '#34D399', fontWeight: '700' }}>
-                      ₹{s.pendingAmount.toLocaleString('en-IN')}
+                    <td style={{ fontFamily: 'var(--font-mono)', color: pending > 0 ? '#FBBF24' : '#34D399', fontWeight: '700' }}>
+                      ₹{pending.toLocaleString('en-IN')}
                     </td>
                     <td>
-                      <span className={`badge-status ${s.feeStatus === 'PAID' ? 'badge-status-paid' : (s.feeStatus === 'PARTIAL' ? 'badge-status-partial' : 'badge-status-pending')}`}>
-                        {s.feeStatus}
+                      <span className={`badge-status ${status === 'PAID' ? 'badge-status-paid' : (status === 'PARTIAL' ? 'badge-status-partial' : 'badge-status-pending')}`}>
+                        {status}
                       </span>
                     </td>
                     <td>
                       <button
                         onClick={() => toggleStudentStatus(s.id)}
-                        className={`badge-status ${s.isActive ? 'badge-status-paid' : 'badge-status-neutral'}`}
+                        className={`badge-status ${isActive ? 'badge-status-paid' : 'badge-status-neutral'}`}
                         style={{ border: 'none', cursor: 'pointer', fontSize: '0.68rem' }}
                         title="Click to toggle active enrollment status"
                       >
-                        {s.isActive ? 'Active' : 'Disabled'}
+                        {isActive ? 'Active' : 'Disabled'}
                       </button>
                     </td>
                     <td className="text-end">
@@ -278,7 +286,8 @@ export const StudentManagementPage = () => {
                       </div>
                     </td>
                   </tr>
-                ))
+                  );
+                })
               )}
             </tbody>
           </table>

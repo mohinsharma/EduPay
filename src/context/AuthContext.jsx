@@ -32,11 +32,8 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const switchRole = (role) => {
-    const user = authService.switchRole(role);
-    setCurrentUser(user);
-    setIsAuthenticated(true);
-    return user;
+  const switchRole = () => {
+    return currentUser;
   };
 
   const logout = async () => {

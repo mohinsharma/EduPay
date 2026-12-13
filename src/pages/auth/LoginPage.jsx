@@ -387,10 +387,7 @@ export const LoginPage = () => {
 
           {/* Footer note */}
           <div className="text-center mt-4 pt-3 border-top" style={{ borderColor: 'rgba(200, 166, 70, 0.15)', fontSize: '0.84rem', color: '#9CA9B8' }}>
-            New student or faculty?{' '}
-            <Link to="/signup" style={{ color: '#D8B75C', textDecoration: 'none', fontWeight: '600' }}>
-              Create Account
-            </Link>
+            New student accounts are provisioned by your university administrator.
           </div>
         </div>
       </div>

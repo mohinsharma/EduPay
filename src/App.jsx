@@ -85,7 +85,7 @@ export function App() {
           <Route path="/security" element={<SecurityPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/login" element={<LoginPage />} />
-          <Route path="/signup" element={<SignupPage />} />
+          <Route path="/signup" element={<Navigate to="/login" replace />} />
 
           {/* PROTECTED STUDENT PORTAL ROUTES */}
           <Route

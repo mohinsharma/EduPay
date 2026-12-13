@@ -335,27 +335,6 @@ export const Navbar = ({ onOpenSearch, onOpenNotifications }) => {
                     <Settings size={15} color="#C8A646" /> Settings
                   </Link>
                   <button
-                    onClick={toggleRole}
-                    style={{
-                      width: '100%',
-                      textAlign: 'left',
-                      background: 'none',
-                      border: 'none',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '10px',
-                      padding: '8px 12px',
-                      color: '#D8B75C',
-                      fontSize: '0.86rem',
-                      borderRadius: '6px',
-                      cursor: 'pointer'
-                    }}
-                    className="dropdown-item-edupay"
-                  >
-                    {isStudent ? <Shield size={15} /> : <GraduationCap size={15} />}
-                    Switch to {isStudent ? 'Admin' : 'Student'} View
-                  </button>
-                  <button
                     onClick={resetDemoData}
                     style={{
                       width: '100%',
@@ -457,15 +436,6 @@ export const Navbar = ({ onOpenSearch, onOpenNotifications }) => {
               </NavLink>
             ))}
           </div>
-
-          {/* Switch Portal button in mobile drawer */}
-          <button
-            onClick={toggleRole}
-            className="btn-edupay-secondary w-100 mb-3"
-          >
-            {isStudent ? <Shield size={16} /> : <GraduationCap size={16} />}
-            Switch to {isStudent ? 'Admin' : 'Student'} Portal
-          </button>
 
           <button
             onClick={handleLogout}
