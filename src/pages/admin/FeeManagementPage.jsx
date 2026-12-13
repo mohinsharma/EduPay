@@ -82,7 +82,7 @@ export const FeeManagementPage = () => {
 
                   <div className="text-end">
                     <div style={{ fontSize: '1.5rem', fontWeight: '800', color: '#D8B75C', fontFamily: 'var(--font-mono)' }}>
-                      ₹{fs.total.toLocaleString('en-IN')}
+                      ₹{Number(fs.total ?? fs.totalFee ?? 0).toLocaleString('en-IN')}
                     </div>
                     <div style={{ fontSize: '0.72rem', color: '#9CA9B8' }}>Total Annual Gross</div>
                   </div>
@@ -92,23 +92,23 @@ export const FeeManagementPage = () => {
                 <div className="d-flex flex-column gap-2 mb-3" style={{ fontSize: '0.86rem' }}>
                   <div className="d-flex justify-content-between p-2 rounded" style={{ background: 'rgba(7, 24, 45, 0.6)' }}>
                     <span style={{ color: '#CBD5E1' }}>Tuition Head:</span>
-                    <strong style={{ color: '#FFFDF8', fontFamily: 'var(--font-mono)' }}>₹{Number(fs.tuition).toLocaleString('en-IN')}</strong>
+                    <strong style={{ color: '#FFFDF8', fontFamily: 'var(--font-mono)' }}>₹{Number(fs.tuition ?? fs.tuitionFee ?? 0).toLocaleString('en-IN')}</strong>
                   </div>
                   <div className="d-flex justify-content-between p-2 rounded" style={{ background: 'rgba(7, 24, 45, 0.6)' }}>
                     <span style={{ color: '#CBD5E1' }}>Examination & Assessment:</span>
-                    <strong style={{ color: '#FFFDF8', fontFamily: 'var(--font-mono)' }}>₹{Number(fs.exam).toLocaleString('en-IN')}</strong>
+                    <strong style={{ color: '#FFFDF8', fontFamily: 'var(--font-mono)' }}>₹{Number(fs.exam ?? fs.examFee ?? 0).toLocaleString('en-IN')}</strong>
                   </div>
                   <div className="d-flex justify-content-between p-2 rounded" style={{ background: 'rgba(7, 24, 45, 0.6)' }}>
                     <span style={{ color: '#CBD5E1' }}>Library & Digital Journals:</span>
-                    <strong style={{ color: '#FFFDF8', fontFamily: 'var(--font-mono)' }}>₹{Number(fs.library).toLocaleString('en-IN')}</strong>
+                    <strong style={{ color: '#FFFDF8', fontFamily: 'var(--font-mono)' }}>₹{Number(fs.library ?? fs.libraryFee ?? 0).toLocaleString('en-IN')}</strong>
                   </div>
                   <div className="d-flex justify-content-between p-2 rounded" style={{ background: 'rgba(7, 24, 45, 0.6)' }}>
                     <span style={{ color: '#CBD5E1' }}>Hostel & Residential Amenities:</span>
-                    <strong style={{ color: '#FFFDF8', fontFamily: 'var(--font-mono)' }}>₹{Number(fs.hostel).toLocaleString('en-IN')}</strong>
+                    <strong style={{ color: '#FFFDF8', fontFamily: 'var(--font-mono)' }}>₹{Number(fs.hostel ?? fs.hostelFee ?? 0).toLocaleString('en-IN')}</strong>
                   </div>
                   <div className="d-flex justify-content-between p-2 rounded" style={{ background: 'rgba(7, 24, 45, 0.6)' }}>
                     <span style={{ color: '#CBD5E1' }}>Other Campus Facilities:</span>
-                    <strong style={{ color: '#FFFDF8', fontFamily: 'var(--font-mono)' }}>₹{Number(fs.other).toLocaleString('en-IN')}</strong>
+                    <strong style={{ color: '#FFFDF8', fontFamily: 'var(--font-mono)' }}>₹{Number(fs.other ?? ((fs.labFee || 0) + (fs.sportsFee || 0))).toLocaleString('en-IN')}</strong>
                   </div>
                 </div>
               </div>

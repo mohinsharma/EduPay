@@ -114,21 +114,35 @@ export const DataProvider = ({ children }) => {
 
           if (feeRes?.feeStructures?.length) {
             setFeeStructures(
-              feeRes.feeStructures.map((f) => ({
-                id: `FEE-${f.id}`,
-                course: f.courseName,
-                courseCode: f.courseCode,
-                semester: parseInt(String(f.semester), 10) || 6,
-                academicYear: f.academicYear,
-                tuitionFee: Number(f.tuitionFee || 0),
-                hostelFee: Number(f.hostelFee || 0),
-                libraryFee: Number(f.libraryFee || 0),
-                examFee: Number(f.examFee || 0),
-                labFee: Number(f.technologyFee || 0),
-                sportsFee: Number(f.sportsFee || 0),
-                totalFee: Number(f.totalStandardFee || 0),
-                dueDate: f.dueDate,
-              }))
+              feeRes.feeStructures.map((f) => {
+                const tuition = Number(f.tuitionFee || 0);
+                const hostel = Number(f.hostelFee || 0);
+                const library = Number(f.libraryFee || 0);
+                const exam = Number(f.examFee || 0);
+                const other = Number(f.technologyFee || 0) + Number(f.sportsFee || 0) + Number(f.otherFee || 0);
+                const total = Number(f.totalStandardFee || tuition + hostel + library + exam + other);
+                return {
+                  id: `FEE-${f.id}`,
+                  course: f.courseName,
+                  courseCode: f.courseCode,
+                  semester: parseInt(String(f.semester), 10) || 6,
+                  academicYear: f.academicYear,
+                  tuition,
+                  hostel,
+                  library,
+                  exam,
+                  other,
+                  total,
+                  tuitionFee: tuition,
+                  hostelFee: hostel,
+                  libraryFee: library,
+                  examFee: exam,
+                  labFee: Number(f.technologyFee || 0),
+                  sportsFee: Number(f.sportsFee || 0),
+                  totalFee: total,
+                  dueDate: f.dueDate,
+                };
+              })
             );
           }
 
