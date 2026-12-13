@@ -45,8 +45,8 @@ export const EcosystemSection = () => {
           </p>
         </SectionReveal>
 
-        {/* Diagram */}
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr auto', gap: '4rem', alignItems: 'center', marginTop: '4rem' }}>
+        {/* Desktop/Tablet Diagram */}
+        <div className="d-none d-lg-grid" style={{ gridTemplateColumns: '1fr auto', gap: '4rem', alignItems: 'center', marginTop: '4rem' }}>
 
           {/* SVG diagram */}
           <SectionReveal variant="scale" delay={200} style={{ display: 'flex', justifyContent: 'center' }}>
@@ -184,8 +184,8 @@ export const EcosystemSection = () => {
           </SectionReveal>
         </div>
 
-        {/* Mobile: vertical list */}
-        <div className="d-md-none" style={{ marginTop: '3rem' }}>
+        {/* Mobile / Small Tablet: clean vertical list with zero overlap */}
+        <div className="d-lg-none" style={{ marginTop: '2.5rem' }}>
           {ecosystemNodes.map(node => (
             <div key={node.id} style={{
               display: 'flex', alignItems: 'flex-start', gap: '1rem',

@@ -50,8 +50,8 @@ export const authService = {
           avatar:
             res.user.avatar ||
             (res.user.role === 'admin'
-              ? 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&auto=format&fit=crop&q=80'
-              : 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80'),
+              ? 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=240&auto=format&fit=crop&q=80'
+              : 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=240&auto=format&fit=crop&q=80'),
         };
         sessionStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(sessionUser));
         return sessionUser;
@@ -81,12 +81,12 @@ export const authService = {
         : {
             id: 'STU1001',
             rollNo: '2024CS108',
-            name: 'Alex Vance',
+            name: 'Aarav Sharma',
             email: email || 'alex.student@edupay.edu',
             role: 'student',
             course: 'Computer Science & Engineering',
             semester: 6,
-            avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80',
+            avatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=240&auto=format&fit=crop&q=80',
           };
     sessionStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(fallbackUser));
     return fallbackUser;
@@ -120,12 +120,12 @@ export const authService = {
       const user = {
         id: 'STU1001',
         rollNo: '2024CS108',
-        name: 'Alex Vance',
+        name: 'Aarav Sharma',
         email: 'alex.student@edupay.edu',
         role: 'student',
         course: 'Computer Science & Engineering',
         semester: 6,
-        avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80',
+        avatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=240&auto=format&fit=crop&q=80',
       };
       sessionStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(user));
       return user;

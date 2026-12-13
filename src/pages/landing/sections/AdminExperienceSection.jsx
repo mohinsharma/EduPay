@@ -62,114 +62,115 @@ export const AdminExperienceSection = () => {
           </div>
         </SectionReveal>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.6fr', gap: '4rem', alignItems: 'start', marginTop: '3.5rem' }}>
+        <div className="row g-4 g-lg-5 align-items-start mt-4">
 
           {/* Left — feature pills */}
-          <SectionReveal variant="left" delay={100}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-              {adminFeatures.map((feat, i) => (
-                <div
-                  key={feat.label}
-                  className="admin-feature-pill"
-                  style={{ animationDelay: `${i * 60}ms` }}
-                >
-                  <span style={{ color: 'var(--gold-primary)' }}>{feat.icon}</span>
-                  <div>
-                    <div style={{ fontSize: '0.85rem', fontWeight: '600', color: 'var(--text-light)', marginBottom: '2px' }}>
-                      {feat.label}
+          <div className="col-12 col-lg-5">
+            <SectionReveal variant="left" delay={100}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+                {adminFeatures.map((feat, i) => (
+                  <div
+                    key={feat.label}
+                    className="admin-feature-pill"
+                    style={{ animationDelay: `${i * 60}ms` }}
+                  >
+                    <span style={{ color: 'var(--gold-primary)', flexShrink: 0 }}>{feat.icon}</span>
+                    <div>
+                      <div style={{ fontSize: '0.88rem', fontWeight: '600', color: 'var(--text-light)', marginBottom: '2px' }}>
+                        {feat.label}
+                      </div>
+                      <div style={{ fontSize: '0.76rem', color: 'var(--text-dim)' }}>{feat.desc}</div>
                     </div>
-                    <div style={{ fontSize: '0.75rem', color: 'var(--text-dim)' }}>{feat.desc}</div>
                   </div>
-                </div>
-              ))}
-            </div>
-          </SectionReveal>
-
-          {/* Right — dashboard preview table */}
-          <SectionReveal variant="right" delay={200}>
-            <div style={{
-              border: '1px solid rgba(200,166,70,0.2)',
-              borderRadius: 'var(--radius-lg)',
-              overflow: 'hidden',
-              background: 'rgba(21,21,21,0.7)',
-              backdropFilter: 'blur(10px)'
-            }}>
-              {/* Table header */}
-              <div style={{
-                padding: '1rem 1.5rem',
-                borderBottom: '1px solid rgba(200,166,70,0.15)',
-                display: 'flex', alignItems: 'center', justifyContent: 'space-between'
-              }}>
-                <span style={{ fontSize: '0.8rem', fontWeight: '700', letterSpacing: '0.08em', color: 'var(--gold-light)' }}>
-                  STUDENT LEDGER
-                </span>
-                <span style={{
-                  fontSize: '0.65rem', padding: '0.2rem 0.6rem',
-                  background: 'rgba(52,211,153,0.12)', color: '#34D399',
-                  border: '1px solid rgba(52,211,153,0.25)', borderRadius: '4px'
-                }}>
-                  LIVE
-                </span>
-              </div>
-
-              {/* Column headers */}
-              <div style={{
-                display: 'grid', gridTemplateColumns: '1fr 1.2fr auto auto auto',
-                padding: '0.6rem 1.5rem',
-                borderBottom: '1px solid rgba(200,166,70,0.1)',
-                background: 'rgba(32,32,32,0.6)'
-              }}>
-                {['ROLL NO', 'STUDENT', 'DEPT', 'PAID', 'STATUS'].map(h => (
-                  <span key={h} style={{ fontSize: '0.65rem', fontWeight: '700', letterSpacing: '0.1em', color: 'var(--gold-primary)', textTransform: 'uppercase' }}>{h}</span>
                 ))}
               </div>
+            </SectionReveal>
+          </div>
 
-              {/* Rows */}
-              {tableRows.map((row, i) => (
-                <div
-                  key={row.id}
-                  style={{
-                    display: 'grid', gridTemplateColumns: '1fr 1.2fr auto auto auto',
-                    padding: '0.9rem 1.5rem',
-                    borderBottom: i < tableRows.length - 1 ? '1px solid rgba(200,166,70,0.06)' : 'none',
-                    transition: 'background 0.2s',
-                    opacity: 0,
-                    animation: 'fadeInUp 0.4s ease both',
-                    animationDelay: `${0.2 + i * 0.1}s`
-                  }}
-                  onMouseEnter={e => e.currentTarget.style.background = 'rgba(200,166,70,0.04)'}
-                  onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
-                >
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: 'var(--gold-light)' }}>{row.id}</span>
-                  <span style={{ fontSize: '0.85rem', color: 'var(--text-light)', fontWeight: '500' }}>{row.name}</span>
-                  <span style={{ fontSize: '0.75rem', color: 'var(--text-dim)' }}>{row.dept}</span>
-                  <span style={{ fontSize: '0.85rem', color: '#34D399', fontWeight: '600' }}>{row.paid}</span>
+          {/* Right — dashboard preview table */}
+          <div className="col-12 col-lg-7">
+            <SectionReveal variant="right" delay={200}>
+              <div style={{
+                border: '1px solid rgba(200,166,70,0.2)',
+                borderRadius: 'var(--radius-lg)',
+                overflow: 'hidden',
+                background: 'rgba(21,21,21,0.7)',
+                backdropFilter: 'blur(10px)'
+              }}>
+                {/* Table header */}
+                <div style={{
+                  padding: '1rem 1.25rem',
+                  borderBottom: '1px solid rgba(200,166,70,0.15)',
+                  display: 'flex', alignItems: 'center', justifyContent: 'space-between'
+                }}>
+                  <span style={{ fontSize: '0.8rem', fontWeight: '700', letterSpacing: '0.08em', color: 'var(--gold-light)' }}>
+                    STUDENT LEDGER
+                  </span>
                   <span style={{
-                    fontSize: '0.65rem', fontWeight: '700', letterSpacing: '0.06em',
-                    padding: '0.2rem 0.6rem',
-                    background: statusColors[row.status] + '18',
-                    color: statusColors[row.status],
-                    borderRadius: '4px',
-                    border: `1px solid ${statusColors[row.status]}30`,
-                    display: 'inline-block',
-                    textAlign: 'center'
+                    fontSize: '0.65rem', padding: '0.2rem 0.6rem',
+                    background: 'rgba(52,211,153,0.12)', color: '#34D399',
+                    border: '1px solid rgba(52,211,153,0.25)', borderRadius: '4px'
                   }}>
-                    {row.status}
+                    LIVE
                   </span>
                 </div>
-              ))}
-            </div>
-          </SectionReveal>
-        </div>
 
-        {/* Mobile collapse */}
-        <style>{`
-          @media (max-width: 900px) {
-            .admin-exp-section .landing-container > div:last-child {
-              grid-template-columns: 1fr !important;
-            }
-          }
-        `}</style>
+                {/* Scrollable inner wrapper for mobile */}
+                <div style={{ overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
+                  <div style={{ minWidth: '500px' }}>
+                    {/* Column headers */}
+                    <div style={{
+                      display: 'grid', gridTemplateColumns: '1.05fr 1.2fr 0.65fr 0.85fr 0.85fr', gap: '0.75rem',
+                      padding: '0.65rem 1.25rem',
+                      borderBottom: '1px solid rgba(200,166,70,0.1)',
+                      background: 'rgba(32,32,32,0.6)'
+                    }}>
+                      {['ROLL NO', 'STUDENT', 'DEPT', 'PAID', 'STATUS'].map(h => (
+                        <span key={h} style={{ fontSize: '0.65rem', fontWeight: '700', letterSpacing: '0.1em', color: 'var(--gold-primary)', textTransform: 'uppercase' }}>{h}</span>
+                      ))}
+                    </div>
+
+                    {/* Rows */}
+                    {tableRows.map((row, i) => (
+                      <div
+                        key={row.id}
+                        style={{
+                          display: 'grid', gridTemplateColumns: '1.05fr 1.2fr 0.65fr 0.85fr 0.85fr', gap: '0.75rem', alignItems: 'center',
+                          padding: '0.9rem 1.25rem',
+                          borderBottom: i < tableRows.length - 1 ? '1px solid rgba(200,166,70,0.06)' : 'none',
+                          transition: 'background 0.2s',
+                          opacity: 0,
+                          animation: 'fadeInUp 0.4s ease both',
+                          animationDelay: `${0.2 + i * 0.1}s`
+                        }}
+                        onMouseEnter={e => e.currentTarget.style.background = 'rgba(200,166,70,0.04)'}
+                        onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
+                      >
+                        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: 'var(--gold-light)' }}>{row.id}</span>
+                        <span style={{ fontSize: '0.85rem', color: 'var(--text-light)', fontWeight: '500', whiteSpace: 'nowrap' }}>{row.name}</span>
+                        <span style={{ fontSize: '0.75rem', color: 'var(--text-dim)' }}>{row.dept}</span>
+                        <span style={{ fontSize: '0.85rem', color: '#34D399', fontWeight: '600', whiteSpace: 'nowrap' }}>{row.paid}</span>
+                        <span style={{
+                          fontSize: '0.65rem', fontWeight: '700', letterSpacing: '0.06em',
+                          padding: '0.2rem 0.55rem',
+                          background: statusColors[row.status] + '18',
+                          color: statusColors[row.status],
+                          borderRadius: '4px',
+                          border: `1px solid ${statusColors[row.status]}30`,
+                          display: 'inline-block',
+                          textAlign: 'center',
+                          whiteSpace: 'nowrap'
+                        }}>
+                          {row.status}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </SectionReveal>
+          </div>
+        </div>
 
       </div>
     </section>
