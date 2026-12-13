@@ -11,10 +11,10 @@ export const reportService = {
     const totalCollected = students.reduce((sum, s) => sum + Number(s.paidAmount || 0), 0);
     const totalPending = students.reduce((sum, s) => sum + Number(s.pendingAmount || 0), 0);
     const totalScholarships = scholarships
-      .filter(s => s.status === 'APPROVED')
-      .reduce((sum, s) => sum + Number(s.amount || 0), 0);
+      .filter(s => String(s.status || '').toUpperCase() === 'APPROVED')
+      .reduce((sum, s) => sum + Number(s.approvedAmount ?? s.amount ?? 0), 0);
     const totalPenalties = penalties
-      .filter(p => p.status === 'ACTIVE')
+      .filter(p => String(p.status || '').toUpperCase() === 'ACTIVE')
       .reduce((sum, p) => sum + Number(p.amount || 0), 0);
 
     const paidStudents = students.filter(s => s.feeStatus === 'PAID').length;
@@ -41,13 +41,19 @@ export const reportService = {
       courseStats[code].pending += Number(s.pendingAmount || 0);
     });
 
-    // Payment method distribution
+    // Payment method distribution (normalized for live MySQL & gateway labels)
     const methodCounts = { UPI: 0, CARD: 0, 'NET BANKING': 0 };
     const methodAmounts = { UPI: 0, CARD: 0, 'NET BANKING': 0 };
     payments.forEach(p => {
-      const m = p.paymentMethod || 'UPI';
-      methodCounts[m] = (methodCounts[m] || 0) + 1;
-      methodAmounts[m] = (methodAmounts[m] || 0) + Number(p.amount || 0);
+      const raw = String(p.paymentMethod || 'UPI').toLowerCase();
+      let bucket = 'UPI';
+      if (raw.includes('card') || raw.includes('visa') || raw.includes('mastercard') || raw.includes('rupay')) {
+        bucket = 'CARD';
+      } else if (raw.includes('net bank') || raw.includes('netbank') || raw.includes('bank')) {
+        bucket = 'NET BANKING';
+      }
+      methodCounts[bucket] = (methodCounts[bucket] || 0) + 1;
+      methodAmounts[bucket] = (methodAmounts[bucket] || 0) + Number(p.amount || 0);
     });
 
     // Monthly collection trend (simulated for current academic cycle)

@@ -22,7 +22,30 @@ export const ReportsAnalyticsPage = () => {
   const { addToast } = useToast();
 
   const handleExport = () => {
-    addToast('Official University DBMS Financial Audit Report (PDF/CSV) generated successfully.');
+    const lines = [
+      'EduPay Institutional Financial Audit Report',
+      `Generated,${new Date().toISOString()}`,
+      `Total Students,${analytics.totalStudents}`,
+      `Total Fee Assigned (INR),${analytics.totalFeeAssigned}`,
+      `Total Collected (INR),${analytics.totalCollected}`,
+      `Total Pending (INR),${analytics.totalPending}`,
+      `Total Approved Scholarships (INR),${analytics.totalScholarships}`,
+      `Total Active Penalties (INR),${analytics.totalPenalties}`,
+      `Collection Rate (%),${analytics.collectionRate}`,
+      '',
+      'Department,Code,Students,Assigned (INR),Collected (INR),Pending (INR)',
+      ...(analytics.courseStats || []).map(
+        (c) => `"${String(c.name || '').replace(/"/g, '""')}",${c.code},${c.students},${c.assigned},${c.collected},${c.pending}`
+      ),
+    ];
+    const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `edupay_financial_audit_${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    addToast('Official University DBMS Financial Audit Report exported as CSV.');
   };
 
   const totalAssigned = analytics.totalFeeAssigned;
