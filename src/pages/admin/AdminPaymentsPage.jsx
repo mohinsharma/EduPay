@@ -23,14 +23,25 @@ export const AdminPaymentsPage = () => {
   const [filterMethod, setFilterMethod] = useState('ALL');
   const [selectedReceipt, setSelectedReceipt] = useState(null);
 
-  const filtered = payments.filter(p => {
-    const matchesSearch =
-      p.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.studentName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.rollNo.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.receiptNo.toLowerCase().includes(searchQuery.toLowerCase());
+  const matchesPaymentMethod = (rawMethod, filter) => {
+    if (filter === 'ALL') return true;
+    const m = String(rawMethod || '').toLowerCase();
+    if (filter === 'UPI') return m.includes('upi') || m.includes('qr');
+    if (filter === 'CARD') return m.includes('card') || m.includes('visa') || m.includes('mastercard') || m.includes('rupay');
+    if (filter === 'NET BANKING') return m.includes('net bank') || m.includes('netbank') || m.includes('bank');
+    return m.includes(filter.toLowerCase());
+  };
 
-    const matchesMethod = filterMethod === 'ALL' || p.paymentMethod === filterMethod;
+  const filtered = payments.filter(p => {
+    const q = searchQuery.trim().toLowerCase();
+    const matchesSearch = !q ||
+      String(p.id || '').toLowerCase().includes(q) ||
+      String(p.studentName || '').toLowerCase().includes(q) ||
+      String(p.rollNo || '').toLowerCase().includes(q) ||
+      String(p.receiptNo || '').toLowerCase().includes(q) ||
+      String(p.paymentMethod || '').toLowerCase().includes(q);
+
+    const matchesMethod = matchesPaymentMethod(p.paymentMethod, filterMethod);
 
     return matchesSearch && matchesMethod;
   });
@@ -38,6 +49,25 @@ export const AdminPaymentsPage = () => {
   const totalFilteredAmount = filtered.reduce((sum, p) => sum + Number(p.amount || 0), 0);
 
   const exportAuditReport = () => {
+    const headers = ['Transaction ID', 'Receipt No', 'Student', 'Roll No', 'Method', 'Amount (INR)', 'Date', 'Status'];
+    const rows = filtered.map((p) => [
+      p.id,
+      p.receiptNo || p.id,
+      `"${String(p.studentName || '').replace(/"/g, '""')}"`,
+      p.rollNo || '',
+      `"${String(p.paymentMethod || '').replace(/"/g, '""')}"`,
+      p.amount || 0,
+      `"${String(p.paymentDate || '').replace(/"/g, '""')}"`,
+      p.status || 'SUCCESS',
+    ]);
+    const csv = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `edupay_clearing_ledger_${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
     addToast('Institutional transaction ledger exported as CSV report.');
   };
 

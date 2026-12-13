@@ -29,27 +29,57 @@ export const PaymentHistoryPage = () => {
   const student = students.find(s => s.id === (currentUser?.id || 'STU1001')) || students[0];
   const studentPayments = payments.filter(p => p.studentId === student.id || p.rollNo === student.rollNo);
 
+  const matchesPaymentMethod = (rawMethod, filter) => {
+    if (filter === 'ALL') return true;
+    const m = String(rawMethod || '').toLowerCase();
+    if (filter === 'UPI') return m.includes('upi') || m.includes('qr');
+    if (filter === 'CARD') return m.includes('card') || m.includes('visa') || m.includes('mastercard') || m.includes('rupay');
+    if (filter === 'NET BANKING') return m.includes('net bank') || m.includes('netbank') || m.includes('bank');
+    return m.includes(filter.toLowerCase());
+  };
+
   // Filter & Search Logic
   const filtered = studentPayments.filter(p => {
-    const matchesSearch =
-      p.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.receiptNo.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.feeType.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (p.referenceNo && p.referenceNo.toLowerCase().includes(searchQuery.toLowerCase()));
+    const q = searchQuery.trim().toLowerCase();
+    const matchesSearch = !q ||
+      String(p.id || '').toLowerCase().includes(q) ||
+      String(p.receiptNo || '').toLowerCase().includes(q) ||
+      String(p.feeType || '').toLowerCase().includes(q) ||
+      String(p.referenceNo || '').toLowerCase().includes(q) ||
+      String(p.paymentMethod || '').toLowerCase().includes(q);
 
-    const matchesMethod = filterMethod === 'ALL' || p.paymentMethod === filterMethod;
+    const matchesMethod = matchesPaymentMethod(p.paymentMethod, filterMethod);
 
     return matchesSearch && matchesMethod;
   });
 
   // Sort Logic
   const sorted = [...filtered].sort((a, b) => {
-    if (sortBy === 'amount-desc') return b.amount - a.amount;
-    if (sortBy === 'amount-asc') return a.amount - b.amount;
-    return 0; // default chronological
+    if (sortBy === 'amount-desc') return Number(b.amount || 0) - Number(a.amount || 0);
+    if (sortBy === 'amount-asc') return Number(a.amount || 0) - Number(b.amount || 0);
+    if (sortBy === 'date-asc') return new Date(a.paymentDate || 0) - new Date(b.paymentDate || 0);
+    return new Date(b.paymentDate || 0) - new Date(a.paymentDate || 0);
   });
 
   const exportCSV = () => {
+    const headers = ['Transaction ID', 'Receipt No', 'Fee Head', 'Method', 'Amount (INR)', 'Date', 'Status'];
+    const rows = sorted.map((p) => [
+      p.id,
+      p.receiptNo || p.id,
+      `"${String(p.feeType || '').replace(/"/g, '""')}"`,
+      `"${String(p.paymentMethod || '').replace(/"/g, '""')}"`,
+      p.amount || 0,
+      `"${String(p.paymentDate || '').replace(/"/g, '""')}"`,
+      p.status || 'SUCCESS',
+    ]);
+    const csv = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `edupay_payment_history_${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
     addToast('Payment history exported as CSV spreadsheet.');
   };
 
