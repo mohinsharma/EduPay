@@ -30,20 +30,21 @@ export const ScholarshipManagementPage = () => {
   const [remarks, setRemarks] = useState('');
 
   const filtered = scholarships.filter(s => {
-    const matchesSearch =
-      s.studentName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      s.rollNo.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      s.scholarshipName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      s.id.toLowerCase().includes(searchQuery.toLowerCase());
+    const q = searchQuery.trim().toLowerCase();
+    const matchesSearch = !q ||
+      String(s.studentName || '').toLowerCase().includes(q) ||
+      String(s.rollNo || '').toLowerCase().includes(q) ||
+      String(s.scholarshipName || '').toLowerCase().includes(q) ||
+      String(s.id || '').toLowerCase().includes(q);
 
-    const matchesStatus = filterStatus === 'ALL' || s.status === filterStatus;
+    const matchesStatus = filterStatus === 'ALL' || String(s.status || '').toUpperCase() === filterStatus;
 
     return matchesSearch && matchesStatus;
   });
 
   const totalApprovedScholarships = scholarships
-    .filter(s => s.status === 'APPROVED')
-    .reduce((sum, s) => sum + Number(s.amount || 0), 0);
+    .filter(s => String(s.status || '').toUpperCase() === 'APPROVED')
+    .reduce((sum, s) => sum + Number(s.approvedAmount ?? s.amount ?? 0), 0);
 
   const handleAssignSubmit = async (e) => {
     e.preventDefault();

@@ -73,6 +73,15 @@ export const DataProvider = ({ children }) => {
           ]);
 
           if (stuRes?.students?.length) {
+            const deptToCode = (dept = '') => {
+              const d = String(dept).toLowerCase();
+              if (d.includes('computer') || d.includes('cse')) return 'CSE';
+              if (d.includes('electron') || d.includes('ece')) return 'ECE';
+              if (d.includes('mechan') || d.includes('mech')) return 'ME';
+              if (d.includes('information') || d.includes(' it')) return 'IT';
+              if (d.includes('civil')) return 'CE';
+              return String(dept).split(' ')[0]?.toUpperCase() || 'CSE';
+            };
             setStudents(
               stuRes.students.map((s, idx) => ({
                 id: idx === 0 ? 'STU1001' : s.id,
@@ -82,7 +91,7 @@ export const DataProvider = ({ children }) => {
                 email: s.email,
                 phone: s.phone || '+91 98765 43210',
                 course: s.department,
-                courseCode: s.department?.split(' ')[0]?.toUpperCase() || 'CSE',
+                courseCode: deptToCode(s.department),
                 semester: parseInt(String(s.semester), 10) || 6,
                 section: s.section || 'A',
                 academicYear: s.academicYear || '2024-25',

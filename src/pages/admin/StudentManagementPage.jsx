@@ -157,6 +157,8 @@ export const StudentManagementPage = () => {
                 <option value="CSE">Computer Science (CSE)</option>
                 <option value="ECE">Electronics (ECE)</option>
                 <option value="ME">Mechanical (ME)</option>
+                <option value="IT">Information Tech (IT)</option>
+                <option value="CE">Civil Engineering (CE)</option>
               </select>
             </div>
           </div>
