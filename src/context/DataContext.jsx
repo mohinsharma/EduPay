@@ -556,8 +556,15 @@ export const DataProvider = ({ children }) => {
     setNotifications(prev => notificationService.markAllAsRead(prev));
   };
 
-  // Reset demo data
-  const resetDemoData = () => {
+  // Reset demo data (restores live MySQL balance & reloads cleanly)
+  const resetDemoData = async () => {
+    if (getAuthToken() && currentUser?.role === 'student') {
+      try {
+        await apiClient.post('/student/reset-demo', {});
+      } catch (err) {
+        console.warn('Backend demo reset skipped:', err.message);
+      }
+    }
     setStudents(initialStudents);
     setFeeStructures(initialFeeStructures);
     setPayments(initialPayments);
@@ -570,7 +577,10 @@ export const DataProvider = ({ children }) => {
     localStorage.removeItem('edupay_scholarships_v1');
     localStorage.removeItem('edupay_penalties_v1');
     localStorage.removeItem('edupay_notifications_v1');
-    addToast('Demo database restored to default seed values.');
+    addToast('Demo database restored! Reloading...');
+    setTimeout(() => {
+      window.location.reload();
+    }, 350);
   };
 
   // Computed live analytics
