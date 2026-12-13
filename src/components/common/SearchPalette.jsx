@@ -53,26 +53,26 @@ export const SearchPalette = ({ isOpen, onClose, onSelectReceipt }) => {
 
   const filteredStudents = q
     ? students.filter(s =>
-        s.name.toLowerCase().includes(q) ||
-        s.rollNo.toLowerCase().includes(q) ||
-        s.courseCode.toLowerCase().includes(q)
+        String(s.name || '').toLowerCase().includes(q) ||
+        String(s.rollNo || '').toLowerCase().includes(q) ||
+        String(s.courseCode || '').toLowerCase().includes(q)
       )
     : students.slice(0, 3);
 
   const filteredPayments = q
     ? payments.filter(p =>
-        p.id.toLowerCase().includes(q) ||
-        p.receiptNo.toLowerCase().includes(q) ||
-        p.studentName.toLowerCase().includes(q) ||
-        p.paymentMethod.toLowerCase().includes(q)
+        String(p.id || '').toLowerCase().includes(q) ||
+        String(p.receiptNo || '').toLowerCase().includes(q) ||
+        String(p.studentName || '').toLowerCase().includes(q) ||
+        String(p.paymentMethod || '').toLowerCase().includes(q)
       )
     : payments.slice(0, 3);
 
   const filteredScholarships = q
     ? scholarships.filter(s =>
-        s.scholarshipName.toLowerCase().includes(q) ||
-        s.studentName.toLowerCase().includes(q) ||
-        s.id.toLowerCase().includes(q)
+        String(s.scholarshipName || '').toLowerCase().includes(q) ||
+        String(s.studentName || '').toLowerCase().includes(q) ||
+        String(s.id || '').toLowerCase().includes(q)
       )
     : [];
 
