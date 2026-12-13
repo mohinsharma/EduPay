@@ -25,7 +25,7 @@ import { useData } from '../../context/DataContext';
 import { EduPayLogo } from './EduPayLogo';
 
 export const Navbar = ({ onOpenSearch, onOpenNotifications }) => {
-  const { currentUser, role, isStudent, isAdmin, switchRole, logout } = useAuth();
+  const { currentUser, role, isStudent, isAdmin, logout } = useAuth();
   const { notifications, resetDemoData } = useData();
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -73,12 +73,6 @@ export const Navbar = ({ onOpenSearch, onOpenNotifications }) => {
     navigate('/login');
   };
 
-  const toggleRole = () => {
-    const newRole = isStudent ? 'admin' : 'student';
-    switchRole(newRole);
-    navigate(newRole === 'admin' ? '/admin/dashboard' : '/student/dashboard');
-  };
-
   const studentLinks = [
     { to: '/student/dashboard', label: 'Dashboard' },
     { to: '/student/fees', label: 'Fees' },
@@ -122,12 +116,9 @@ export const Navbar = ({ onOpenSearch, onOpenNotifications }) => {
         <div className="d-flex align-items-center gap-3">
           <EduPayLogo variant="dark" size="md" isLink={true} hideWordmarkOnMobile={true} />
 
-          {/* Current Role Indicator Pill */}
+          {/* Current Role Indicator Pill (static — no role switching) */}
           <div
-            onClick={toggleRole}
-            title="Click to quickly switch between Student & Admin view"
             style={{
-              cursor: 'pointer',
               fontSize: '0.72rem',
               fontWeight: '700',
               letterSpacing: '0.08em',
@@ -139,11 +130,10 @@ export const Navbar = ({ onOpenSearch, onOpenNotifications }) => {
               color: isStudent ? '#FAF9F6' : '#D8B75C',
               display: 'none'
             }}
-            className="d-md-flex align-items-center gap-1 hover-lift-sm"
+            className="d-md-flex align-items-center gap-1"
           >
             {isStudent ? <GraduationCap size={12} /> : <Shield size={12} />}
             <span>{isStudent ? 'STUDENT PORTAL' : 'ADMIN PORTAL'}</span>
-            <span style={{ fontSize: '0.6rem', opacity: 0.7, marginLeft: '3px' }}>⇄</span>
           </div>
         </div>
 
