@@ -110,7 +110,7 @@ export const Navbar = ({ onOpenSearch, onOpenNotifications }) => {
           transition: 'all 0.3s ease',
           boxShadow: scrolled ? '0 8px 32px rgba(0, 0, 0, 0.55)' : '0 4px 20px rgba(0, 0, 0, 0.35)'
         }}
-        className="d-flex align-items-center justify-content-between px-3 px-lg-4"
+        className="edupay-top-navbar d-flex align-items-center justify-content-between px-3 px-lg-4"
       >
         {/* Left: EDUPAY Brand (Clicks to / landing page) */}
         <div className="d-flex align-items-center gap-3">
@@ -224,7 +224,7 @@ export const Navbar = ({ onOpenSearch, onOpenNotifications }) => {
                 background: 'rgba(255, 255, 255, 0.06)',
                 border: '1px solid rgba(200, 166, 70, 0.25)',
                 borderRadius: '8px',
-                padding: '4px 10px 4px 6px',
+                padding: '4px',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
@@ -232,7 +232,7 @@ export const Navbar = ({ onOpenSearch, onOpenNotifications }) => {
                 color: '#FFFDF8',
                 transition: 'all 0.2s ease'
               }}
-              className="hover-lift-sm"
+              className="hover-lift-sm px-sm-2"
               aria-label="User profile menu"
             >
               <img
@@ -392,10 +392,10 @@ export const Navbar = ({ onOpenSearch, onOpenNotifications }) => {
             left: 0,
             width: '100%',
             height: 'calc(100vh - 76px)',
-            background: 'rgba(7, 24, 45, 0.98)',
+            background: 'rgba(10, 10, 10, 0.98)',
             backdropFilter: 'blur(20px)',
-            zIndex: 999,
-            padding: '24px 20px',
+            zIndex: 1045,
+            padding: '24px 20px 96px',
             overflowY: 'auto'
           }}
         >
@@ -407,6 +407,7 @@ export const Navbar = ({ onOpenSearch, onOpenNotifications }) => {
               <NavLink
                 key={link.to}
                 to={link.to}
+                onClick={() => setMobileMenuOpen(false)}
                 style={({ isActive }) => ({
                   textDecoration: 'none',
                   color: isActive ? '#C8A646' : '#FFFDF8',

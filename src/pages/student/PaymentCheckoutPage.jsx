@@ -304,17 +304,17 @@ export const PaymentCheckoutPage = () => {
             <form onSubmit={handleProcessPayment} className="d-flex flex-column gap-4">
               {/* Step 1: Select Amount */}
               <div className="card-navy">
-                <div className="d-flex align-items-center justify-content-between mb-3">
-                  <h4 className="editorial-heading mb-0" style={{ fontSize: '1.25rem' }}>
+                <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                  <h4 className="editorial-heading mb-0" style={{ fontSize: 'clamp(1.05rem, 4vw, 1.25rem)' }}>
                     1. Select Settlement Amount
                   </h4>
-                  <span className="badge-status badge-gold" style={{ fontSize: '0.7rem' }}>
+                  <span className="badge-status badge-gold" style={{ fontSize: '0.7rem', whiteSpace: 'nowrap' }}>
                     PENDING: ₹{pendingAmount.toLocaleString('en-IN')}
                   </span>
                 </div>
 
                 <div className="row g-3 mb-3">
-                  <div className="col-6">
+                  <div className="col-12 col-sm-6">
                     <div
                       onClick={() => setPayOption('full')}
                       style={{
@@ -323,16 +323,19 @@ export const PaymentCheckoutPage = () => {
                         background: payOption === 'full' ? 'rgba(200, 166, 70, 0.15)' : 'rgba(7, 24, 45, 0.6)',
                         border: `1.5px solid ${payOption === 'full' ? 'var(--gold-primary)' : 'rgba(200, 166, 70, 0.2)'}`,
                         cursor: 'pointer',
-                        transition: 'all 0.2s'
+                        transition: 'all 0.2s',
+                        overflow: 'hidden',
+                        minWidth: 0
                       }}
-                      className="hover-lift-sm"
+                      className="hover-lift-sm h-100"
                     >
-                      <div className="d-flex align-items-center justify-content-between mb-1">
+                      <div className="d-flex align-items-center justify-content-between gap-2 mb-1">
                         <strong style={{ color: '#FFFDF8', fontSize: '0.92rem' }}>Pay Total Dues</strong>
                         <div
                           style={{
                             width: '18px',
                             height: '18px',
+                            flexShrink: 0,
                             borderRadius: '50%',
                             border: '2px solid #C8A646',
                             display: 'flex',
@@ -343,14 +346,14 @@ export const PaymentCheckoutPage = () => {
                           {payOption === 'full' && <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#C8A646' }} />}
                         </div>
                       </div>
-                      <div style={{ fontSize: '1.3rem', fontWeight: '800', color: '#D8B75C', fontFamily: 'var(--font-mono)' }}>
+                      <div style={{ fontSize: 'clamp(1.1rem, 4vw, 1.3rem)', fontWeight: '800', color: '#D8B75C', fontFamily: 'var(--font-mono)', wordBreak: 'break-word' }}>
                         ₹{pendingAmount.toLocaleString('en-IN')}
                       </div>
                       <div style={{ fontSize: '0.74rem', color: '#9CA9B8' }}>Clears 100% of outstanding balance</div>
                     </div>
                   </div>
 
-                  <div className="col-6">
+                  <div className="col-12 col-sm-6">
                     <div
                       onClick={() => setPayOption('custom')}
                       style={{
@@ -359,16 +362,19 @@ export const PaymentCheckoutPage = () => {
                         background: payOption === 'custom' ? 'rgba(200, 166, 70, 0.15)' : 'rgba(7, 24, 45, 0.6)',
                         border: `1.5px solid ${payOption === 'custom' ? 'var(--gold-primary)' : 'rgba(200, 166, 70, 0.2)'}`,
                         cursor: 'pointer',
-                        transition: 'all 0.2s'
+                        transition: 'all 0.2s',
+                        overflow: 'hidden',
+                        minWidth: 0
                       }}
-                      className="hover-lift-sm"
+                      className="hover-lift-sm h-100"
                     >
-                      <div className="d-flex align-items-center justify-content-between mb-1">
+                      <div className="d-flex align-items-center justify-content-between gap-2 mb-1">
                         <strong style={{ color: '#FFFDF8', fontSize: '0.92rem' }}>Custom Partial</strong>
                         <div
                           style={{
                             width: '18px',
                             height: '18px',
+                            flexShrink: 0,
                             borderRadius: '50%',
                             border: '2px solid #C8A646',
                             display: 'flex',
@@ -379,7 +385,7 @@ export const PaymentCheckoutPage = () => {
                           {payOption === 'custom' && <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#C8A646' }} />}
                         </div>
                       </div>
-                      <div style={{ fontSize: '1.3rem', fontWeight: '800', color: '#FFFDF8', fontFamily: 'var(--font-mono)' }}>
+                      <div style={{ fontSize: 'clamp(1.05rem, 3.8vw, 1.3rem)', fontWeight: '800', color: '#FFFDF8', fontFamily: 'var(--font-mono)', wordBreak: 'break-word' }}>
                         Installment
                       </div>
                       <div style={{ fontSize: '0.74rem', color: '#9CA9B8' }}>Flexible installment amount</div>
