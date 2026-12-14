@@ -295,19 +295,94 @@ export const DataProvider = ({ children }) => {
             );
           }
 
-          if (dashRes?.notifications) {
-            setNotifications(
-              dashRes.notifications.map((n) => ({
-                id: n.id,
-                title: n.title,
-                message: n.message,
-                date: n.date,
-                read: Boolean(n.read),
-                type: 'INFO',
-                target: 'STUDENT',
-              }))
-            );
+          const dbNotifs = (dashRes?.notifications || []).map((n) => {
+            const text = `${n.title || ''} ${n.message || ''}`.toLowerCase();
+            const type = text.includes('paid') || text.includes('approved') || text.includes('receipt')
+              ? 'SUCCESS'
+              : text.includes('due') || text.includes('pending') || text.includes('fine') || text.includes('overdue')
+              ? 'ALERT'
+              : 'INFO';
+            return {
+              id: n.id,
+              title: n.title,
+              message: n.message,
+              date: n.date,
+              isRead: Boolean(n.read),
+              type,
+              target: 'ALL',
+              studentId: 'STU1001',
+            };
+          });
+
+          const inv = dashRes?.invoice || {};
+          const metrics = dashRes?.metrics || {};
+          const pendingAmt = Number(inv.outstanding ?? metrics.pendingAmount ?? 0);
+          const paidAmt = Number(inv.paid_amount ?? metrics.paidAmount ?? 0);
+          const penaltyAmt = Number(inv.penalty_amount ?? metrics.penaltyAmount ?? 0);
+          const dueStr = inv.due_date || metrics.dueDate || '2026-10-15';
+          const liveLedgerNotifs = [];
+
+          if (pendingAmt <= 0) {
+            liveLedgerNotifs.push({
+              id: 'LIVE-PAID-STATUS',
+              title: 'Semester Fees Fully Paid',
+              message: `All academic dues (₹${paidAmt.toLocaleString('en-IN')}) have been settled and verified in the ledger.`,
+              date: new Date().toISOString().slice(0, 10),
+              isRead: false,
+              type: 'SUCCESS',
+              target: 'ALL',
+              studentId: 'STU1001',
+            });
+          } else {
+            liveLedgerNotifs.push({
+              id: 'LIVE-PENDING-STATUS',
+              title: `Pending Fee Balance: ₹${pendingAmt.toLocaleString('en-IN')}`,
+              message: `You have ₹${pendingAmt.toLocaleString('en-IN')} remaining for this semester. Settle anytime via UPI QR, Card, or Net Banking.`,
+              date: new Date().toISOString().slice(0, 10),
+              isRead: false,
+              type: 'ALERT',
+              target: 'ALL',
+              studentId: 'STU1001',
+            });
+            liveLedgerNotifs.push({
+              id: 'LIVE-DUE-DATE',
+              title: `Fee Due Date Reminder: ${dueStr}`,
+              message: `Your semester payment deadline is ${dueStr}. Clear pending dues before the due date to avoid late surcharges.`,
+              date: dueStr,
+              isRead: false,
+              type: 'ALERT',
+              target: 'ALL',
+              studentId: 'STU1001',
+            });
           }
+
+          if (paidAmt > 0 && pendingAmt > 0) {
+            liveLedgerNotifs.push({
+              id: 'LIVE-PARTIAL-PAID',
+              title: `Paid Amount Confirmed: ₹${paidAmt.toLocaleString('en-IN')}`,
+              message: `₹${paidAmt.toLocaleString('en-IN')} has been credited toward your semester fee invoice.`,
+              date: new Date().toISOString().slice(0, 10),
+              isRead: true,
+              type: 'SUCCESS',
+              target: 'ALL',
+              studentId: 'STU1001',
+            });
+          }
+
+          if (penaltyAmt > 0) {
+            liveLedgerNotifs.push({
+              id: 'LIVE-PENALTY-ALERT',
+              title: `Active Late / Fine Charge: ₹${penaltyAmt.toLocaleString('en-IN')}`,
+              message: `A surcharge of ₹${penaltyAmt.toLocaleString('en-IN')} is included in your current payable total.`,
+              date: new Date().toISOString().slice(0, 10),
+              isRead: false,
+              type: 'ALERT',
+              target: 'ALL',
+              studentId: 'STU1001',
+            });
+          }
+
+          setNotifications([...liveLedgerNotifs, ...dbNotifs]);
         }
       } catch (err) {
         console.warn('Backend hydration skipped:', err.message);
@@ -565,6 +640,17 @@ export const DataProvider = ({ children }) => {
     setNotifications(prev => notificationService.markAllAsRead(prev));
   };
 
+  const notifyPaymentSuccess = (payment) => {
+    const newNotif = {
+      title: `Payment Paid & Verified: ₹${Number(payment.amount || 0).toLocaleString('en-IN')}`,
+      message: `Receipt ${payment.receiptNo || payment.id} confirmed via ${payment.paymentMethod || 'Razorpay'}.`,
+      type: 'SUCCESS',
+      target: 'ALL',
+      studentId: 'STU1001',
+    };
+    setNotifications(prev => notificationService.addNotification(prev, newNotif));
+  };
+
   // Reset demo data (restores live MySQL balance & reloads cleanly)
   const resetDemoData = async () => {
     if (getAuthToken() && currentUser?.role === 'student') {
@@ -619,6 +705,7 @@ export const DataProvider = ({ children }) => {
         waivePenalty,
         markNotificationRead,
         markAllNotificationsRead,
+        notifyPaymentSuccess,
         resetDemoData
       }}
     >

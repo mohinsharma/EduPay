@@ -22,7 +22,7 @@ import { apiClient, getAuthToken } from '../../services/apiClient';
 
 export const PaymentCheckoutPage = () => {
   const { currentUser } = useAuth();
-  const { students, recordPayment } = useData();
+  const { students, recordPayment, notifyPaymentSuccess } = useData();
   const { addToast } = useToast();
   const navigate = useNavigate();
 
@@ -190,6 +190,7 @@ export const PaymentCheckoutPage = () => {
                 receiptNo: txn?.paymentNumber || `RCPT-${Date.now()}`,
               };
 
+              notifyPaymentSuccess(completedPayment);
               addToast('Payment verified cryptographically!');
               navigate('/student/payment-success', {
                 state: { payment: completedPayment, student },
