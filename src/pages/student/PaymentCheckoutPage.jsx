@@ -2,17 +2,11 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import {
   CreditCard,
-  QrCode,
-  Building2,
   ShieldCheck,
   Lock,
-  ArrowRight,
   CheckCircle2,
   AlertCircle,
-  HelpCircle,
-  Loader2,
-  RefreshCw,
-  Copy
+  Loader2
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useData } from '../../context/DataContext';
@@ -33,25 +27,15 @@ export const PaymentCheckoutPage = () => {
   // Form states
   const [payOption, setPayOption] = useState('full'); // 'full' | 'custom'
   const [customAmount, setCustomAmount] = useState(pendingAmount > 0 ? pendingAmount : 10000);
-  const [paymentMethod, setPaymentMethod] = useState('RAZORPAY'); // 'RAZORPAY' | 'UPI_QR'
-
-  // Method specific inputs
-  const [upiId, setUpiId] = useState('aarav@okaxis');
-  const [cardNumber, setCardNumber] = useState('4242 •••• •••• 4242');
-  const [cardHolder, setCardHolder] = useState(student.name);
-  const [cardExpiry, setCardExpiry] = useState('08/28');
-  const [cardCvv, setCardCvv] = useState('999');
-  const [selectedBank, setSelectedBank] = useState('State Bank of India');
+  const [paymentMethod] = useState('RAZORPAY');
 
   // Processing state
   const [isProcessing, setIsProcessing] = useState(false);
   const [processStep, setProcessStep] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
 
-  // Live Backend Razorpay & QR state
+  // Live Backend Razorpay state
   const [liveInvoice, setLiveInvoice] = useState(null);
-  const [qrData, setQrData] = useState(null);
-  const [qrLoading, setQrLoading] = useState(false);
 
   useEffect(() => {
     if (!getAuthToken()) return;
@@ -70,45 +54,6 @@ export const PaymentCheckoutPage = () => {
 
   const effectivePending = liveInvoice ? Number(liveInvoice.outstanding) : pendingAmount;
   const finalPayAmount = payOption === 'full' ? effectivePending : Number(customAmount);
-
-  const handleGenerateQr = async () => {
-    setErrorMsg('');
-    if (finalPayAmount <= 0) {
-      setErrorMsg('Please specify a payment amount greater than ₹0.');
-      return;
-    }
-    if (!getAuthToken() || !liveInvoice?.id) {
-      setErrorMsg('Please sign in with an active student session to generate a live UPI QR.');
-      return;
-    }
-    setQrLoading(true);
-    try {
-      const res = await apiClient.post('/payments/qr/create', {
-        invoiceId: liveInvoice.id,
-        amount: finalPayAmount,
-        purpose: 'College Semester Fee',
-      });
-      setQrData(res.qr);
-      addToast(`Instant UPI QR generated for ₹${Number(res.qr.payableAmount).toLocaleString('en-IN')}`);
-    } catch (err) {
-      setErrorMsg(err.message || 'Unable to generate UPI QR.');
-    } finally {
-      setQrLoading(false);
-    }
-  };
-
-  const handleCheckQrStatus = async () => {
-    if (!qrData?.qrCodeId) return;
-    try {
-      const res = await apiClient.get(`/payments/qr/${qrData.qrCodeId}/status`);
-      if (res?.qr) {
-        setQrData((prev) => ({ ...prev, status: res.qr.status }));
-        addToast(`QR Status: ${String(res.qr.status).toUpperCase()}`);
-      }
-    } catch (err) {
-      addToast(err.message || 'Failed to inspect QR status');
-    }
-  };
 
   const handleProcessPayment = async (e) => {
     if (e) e.preventDefault();
@@ -412,138 +357,26 @@ export const PaymentCheckoutPage = () => {
                 )}
               </div>
 
-              {/* Step 2: Payment Channel */}
+              {/* Step 2: Razorpay Secure Checkout */}
               <div className="card-navy">
-                <h4 className="editorial-heading mb-3" style={{ fontSize: 'clamp(1.05rem, 4vw, 1.25rem)' }}>
-                  2. Choose Payment Channel
-                </h4>
-
-                <div className="row g-2 mb-3">
-                  <div className="col-6">
-                    <button
-                      type="button"
-                      onClick={() => setPaymentMethod('RAZORPAY')}
-                      style={{
-                        width: '100%',
-                        padding: '12px 10px',
-                        borderRadius: '8px',
-                        background: paymentMethod === 'RAZORPAY' ? 'rgba(200, 166, 70, 0.2)' : 'rgba(7, 24, 45, 0.7)',
-                        border: `1.5px solid ${paymentMethod === 'RAZORPAY' ? 'var(--gold-primary)' : 'rgba(200, 166, 70, 0.2)'}`,
-                        color: paymentMethod === 'RAZORPAY' ? '#D8B75C' : '#FFFDF8',
-                        fontWeight: '700',
-                        fontSize: '0.85rem',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: '8px',
-                        cursor: 'pointer'
-                      }}
-                    >
-                      <CreditCard size={17} />
-                      <span>Razorpay Checkout</span>
-                    </button>
-                  </div>
-
-                  <div className="col-6">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setPaymentMethod('UPI_QR');
-                        if (!qrData && finalPayAmount > 0 && liveInvoice?.id) {
-                          handleGenerateQr();
-                        }
-                      }}
-                      style={{
-                        width: '100%',
-                        padding: '12px 10px',
-                        borderRadius: '8px',
-                        background: paymentMethod === 'UPI_QR' ? 'rgba(200, 166, 70, 0.2)' : 'rgba(7, 24, 45, 0.7)',
-                        border: `1.5px solid ${paymentMethod === 'UPI_QR' ? 'var(--gold-primary)' : 'rgba(200, 166, 70, 0.2)'}`,
-                        color: paymentMethod === 'UPI_QR' ? '#D8B75C' : '#FFFDF8',
-                        fontWeight: '700',
-                        fontSize: '0.85rem',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: '8px',
-                        cursor: 'pointer'
-                      }}
-                    >
-                      <QrCode size={17} />
-                      <span>Scan UPI QR</span>
-                    </button>
-                  </div>
+                <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                  <h4 className="editorial-heading mb-0 d-flex align-items-center gap-2" style={{ fontSize: 'clamp(1.05rem, 4vw, 1.25rem)' }}>
+                    <CreditCard size={18} color="#D8B75C" />
+                    <span>2. Razorpay Secure Checkout</span>
+                  </h4>
+                  <span className="badge-status badge-status-paid" style={{ fontSize: '0.65rem' }}>
+                    CARDS • UPI • NET BANKING • WALLETS
+                  </span>
                 </div>
 
-                {paymentMethod === 'RAZORPAY' && (
-                  <div className="anim-fade-in p-3 rounded" style={{ background: 'rgba(7, 24, 45, 0.7)', border: '1px solid rgba(200, 166, 70, 0.2)' }}>
-                    <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
-                      <span style={{ fontSize: '0.88rem', fontWeight: '600', color: '#FFFDF8' }}>
-                        All Payment Methods Inside Razorpay
-                      </span>
-                      <span className="badge-status badge-status-paid" style={{ fontSize: '0.65rem' }}>
-                        CARDS • UPI • NET BANKING • WALLETS
-                      </span>
-                    </div>
-                    <p style={{ fontSize: '0.8rem', color: '#9CA9B8', marginBottom: '10px', lineHeight: 1.5 }}>
-                      Click <strong>Pay via Razorpay</strong> below to select your Card, UPI app, Net Banking, or Wallet securely inside Razorpay’s encrypted popup.
-                    </p>
-                    <div style={{ fontSize: '0.75rem', color: '#CBD5E1', background: 'rgba(10, 10, 10, 0.55)', padding: '8px 10px', borderRadius: '6px', border: '1px solid rgba(200, 166, 70, 0.15)' }}>
-                      Test Mode: Domestic Visa <code style={{ color: '#D8B75C' }}>4100 2800 0000 1007</code> • RuPay <code style={{ color: '#D8B75C' }}>6527 6589 0000 1005</code> • UPI <code style={{ color: '#D8B75C' }}>success@razorpay</code>
-                    </div>
+                <div className="p-3 rounded" style={{ background: 'rgba(7, 24, 45, 0.7)', border: '1px solid rgba(200, 166, 70, 0.2)' }}>
+                  <p style={{ fontSize: '0.84rem', color: '#CBD5E1', marginBottom: '10px', lineHeight: 1.55 }}>
+                    Click <strong>Pay via Razorpay</strong> below to choose your Card, UPI app, Net Banking, or Wallet securely inside Razorpay’s encrypted checkout.
+                  </p>
+                  <div style={{ fontSize: '0.76rem', color: '#CBD5E1', background: 'rgba(10, 10, 10, 0.55)', padding: '8px 10px', borderRadius: '6px', border: '1px solid rgba(200, 166, 70, 0.15)' }}>
+                    Test Mode: Domestic Visa <code style={{ color: '#D8B75C' }}>4100 2800 0000 1007</code> • RuPay <code style={{ color: '#D8B75C' }}>6527 6589 0000 1005</code> • UPI <code style={{ color: '#D8B75C' }}>success@razorpay</code>
                   </div>
-                )}
-
-                {paymentMethod === 'UPI_QR' && (
-                  <div className="anim-fade-in p-3 rounded text-center" style={{ background: 'rgba(7, 24, 45, 0.7)', border: '1px solid rgba(200, 166, 70, 0.2)' }}>
-                    {qrData ? (
-                      <>
-                        <div className="d-inline-block p-2 rounded bg-white mb-2">
-                          <img src={qrData.qrImageData} alt="Instant NPCI UPI QR" style={{ width: '185px', height: '185px', objectFit: 'contain' }} />
-                        </div>
-                        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '1rem', fontWeight: '700', color: '#D8B75C' }}>
-                          ₹{Number(qrData.payableAmount || finalPayAmount).toLocaleString('en-IN')}
-                        </div>
-                        <div style={{ fontSize: '0.74rem', color: '#9CA9B8', marginBottom: '10px' }}>
-                          Scan with GPay, PhonePe, Paytm, or BHIM • Status: <strong style={{ color: '#FFF' }}>{qrData.status}</strong>
-                        </div>
-                        <div className="d-flex justify-content-center gap-2 flex-wrap">
-                          <button type="button" onClick={handleGenerateQr} disabled={qrLoading} className="btn-edupay-secondary btn-sm d-inline-flex align-items-center gap-1">
-                            <RefreshCw size={13} /> {qrLoading ? 'Refreshing...' : 'Regenerate'}
-                          </button>
-                          <button type="button" onClick={handleCheckQrStatus} className="btn-edupay-secondary btn-sm d-inline-flex align-items-center gap-1">
-                            <ShieldCheck size={13} /> Check Status
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              navigator.clipboard?.writeText(qrData.upiUri || '');
-                              addToast('NPCI UPI URI copied to clipboard');
-                            }}
-                            className="btn-edupay-secondary btn-sm d-inline-flex align-items-center gap-1"
-                          >
-                            <Copy size={13} /> Copy URI
-                          </button>
-                        </div>
-                      </>
-                    ) : (
-                      <div className="py-2">
-                        <p style={{ fontSize: '0.82rem', color: '#9CA9B8', marginBottom: '12px' }}>
-                          Generate a live NPCI UPI QR code for <strong>₹{finalPayAmount.toLocaleString('en-IN')}</strong> to scan from any mobile UPI app.
-                        </p>
-                        <button
-                          type="button"
-                          onClick={handleGenerateQr}
-                          disabled={qrLoading || finalPayAmount <= 0}
-                          className="btn-edupay-secondary btn-sm d-inline-flex align-items-center gap-2"
-                        >
-                          <QrCode size={15} />
-                          <span>{qrLoading ? 'Generating UPI QR...' : `Generate QR for ₹${finalPayAmount.toLocaleString('en-IN')}`}</span>
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                )}
+                </div>
               </div>
 
               {errorMsg && (
