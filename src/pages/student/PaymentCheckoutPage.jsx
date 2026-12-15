@@ -33,7 +33,7 @@ export const PaymentCheckoutPage = () => {
   // Form states
   const [payOption, setPayOption] = useState('full'); // 'full' | 'custom'
   const [customAmount, setCustomAmount] = useState(pendingAmount > 0 ? pendingAmount : 10000);
-  const [paymentMethod, setPaymentMethod] = useState('UPI'); // 'UPI' | 'CARD' | 'NET BANKING'
+  const [paymentMethod, setPaymentMethod] = useState('RAZORPAY'); // 'RAZORPAY' | 'UPI_QR'
 
   // Method specific inputs
   const [upiId, setUpiId] = useState('aarav@okaxis');
@@ -412,134 +412,107 @@ export const PaymentCheckoutPage = () => {
                 )}
               </div>
 
-              {/* Step 2: Payment Method */}
+              {/* Step 2: Payment Channel */}
               <div className="card-navy">
-                <h4 className="editorial-heading mb-3" style={{ fontSize: '1.25rem' }}>
-                  2. Choose Payment Mode
+                <h4 className="editorial-heading mb-3" style={{ fontSize: 'clamp(1.05rem, 4vw, 1.25rem)' }}>
+                  2. Choose Payment Channel
                 </h4>
 
-                <div className="d-flex gap-2 mb-4">
-                  <button
-                    type="button"
-                    onClick={() => setPaymentMethod('UPI')}
-                    style={{
-                      flex: 1,
-                      padding: '12px',
-                      borderRadius: '8px',
-                      background: paymentMethod === 'UPI' ? 'rgba(200, 166, 70, 0.2)' : 'rgba(7, 24, 45, 0.7)',
-                      border: `1.5px solid ${paymentMethod === 'UPI' ? 'var(--gold-primary)' : 'rgba(200, 166, 70, 0.2)'}`,
-                      color: paymentMethod === 'UPI' ? '#D8B75C' : '#FFFDF8',
-                      fontWeight: '700',
-                      fontSize: '0.88rem',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '8px',
-                      cursor: 'pointer'
-                    }}
-                  >
-                    <QrCode size={18} />
-                    <span>UPI / QR</span>
-                  </button>
+                <div className="row g-2 mb-3">
+                  <div className="col-6">
+                    <button
+                      type="button"
+                      onClick={() => setPaymentMethod('RAZORPAY')}
+                      style={{
+                        width: '100%',
+                        padding: '12px 10px',
+                        borderRadius: '8px',
+                        background: paymentMethod === 'RAZORPAY' ? 'rgba(200, 166, 70, 0.2)' : 'rgba(7, 24, 45, 0.7)',
+                        border: `1.5px solid ${paymentMethod === 'RAZORPAY' ? 'var(--gold-primary)' : 'rgba(200, 166, 70, 0.2)'}`,
+                        color: paymentMethod === 'RAZORPAY' ? '#D8B75C' : '#FFFDF8',
+                        fontWeight: '700',
+                        fontSize: '0.85rem',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '8px',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      <CreditCard size={17} />
+                      <span>Razorpay Checkout</span>
+                    </button>
+                  </div>
 
-                  <button
-                    type="button"
-                    onClick={() => setPaymentMethod('CARD')}
-                    style={{
-                      flex: 1,
-                      padding: '12px',
-                      borderRadius: '8px',
-                      background: paymentMethod === 'CARD' ? 'rgba(200, 166, 70, 0.2)' : 'rgba(7, 24, 45, 0.7)',
-                      border: `1.5px solid ${paymentMethod === 'CARD' ? 'var(--gold-primary)' : 'rgba(200, 166, 70, 0.2)'}`,
-                      color: paymentMethod === 'CARD' ? '#D8B75C' : '#FFFDF8',
-                      fontWeight: '700',
-                      fontSize: '0.88rem',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '8px',
-                      cursor: 'pointer'
-                    }}
-                  >
-                    <CreditCard size={18} />
-                    <span>Debit / Credit</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setPaymentMethod('NET BANKING')}
-                    style={{
-                      flex: 1,
-                      padding: '12px',
-                      borderRadius: '8px',
-                      background: paymentMethod === 'NET BANKING' ? 'rgba(200, 166, 70, 0.2)' : 'rgba(7, 24, 45, 0.7)',
-                      border: `1.5px solid ${paymentMethod === 'NET BANKING' ? 'var(--gold-primary)' : 'rgba(200, 166, 70, 0.2)'}`,
-                      color: paymentMethod === 'NET BANKING' ? '#D8B75C' : '#FFFDF8',
-                      fontWeight: '700',
-                      fontSize: '0.88rem',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '8px',
-                      cursor: 'pointer'
-                    }}
-                  >
-                    <Building2 size={18} />
-                    <span>Net Banking</span>
-                  </button>
+                  <div className="col-6">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPaymentMethod('UPI_QR');
+                        if (!qrData && finalPayAmount > 0 && liveInvoice?.id) {
+                          handleGenerateQr();
+                        }
+                      }}
+                      style={{
+                        width: '100%',
+                        padding: '12px 10px',
+                        borderRadius: '8px',
+                        background: paymentMethod === 'UPI_QR' ? 'rgba(200, 166, 70, 0.2)' : 'rgba(7, 24, 45, 0.7)',
+                        border: `1.5px solid ${paymentMethod === 'UPI_QR' ? 'var(--gold-primary)' : 'rgba(200, 166, 70, 0.2)'}`,
+                        color: paymentMethod === 'UPI_QR' ? '#D8B75C' : '#FFFDF8',
+                        fontWeight: '700',
+                        fontSize: '0.85rem',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: '8px',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      <QrCode size={17} />
+                      <span>Scan UPI QR</span>
+                    </button>
+                  </div>
                 </div>
 
-                {/* Method Specific Form */}
-                {paymentMethod === 'UPI' && (
+                {paymentMethod === 'RAZORPAY' && (
                   <div className="anim-fade-in p-3 rounded" style={{ background: 'rgba(7, 24, 45, 0.7)', border: '1px solid rgba(200, 166, 70, 0.2)' }}>
-                    <div className="d-flex align-items-center justify-content-between mb-3">
-                      <span style={{ fontSize: '0.85rem', color: '#9CA9B8' }}>Instant UPI VPA / QR Auto-Routing</span>
-                      <span className="badge-status badge-status-paid" style={{ fontSize: '0.65rem' }}>ZERO TRANSACTION SURCHARGE</span>
+                    <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                      <span style={{ fontSize: '0.88rem', fontWeight: '600', color: '#FFFDF8' }}>
+                        All Payment Methods Inside Razorpay
+                      </span>
+                      <span className="badge-status badge-status-paid" style={{ fontSize: '0.65rem' }}>
+                        CARDS • UPI • NET BANKING • WALLETS
+                      </span>
                     </div>
-
-                    <div className="form-edupay-group">
-                      <label className="form-edupay-label">Virtual Payment Address (UPI ID)</label>
-                      <input
-                        type="text"
-                        value={upiId}
-                        onChange={(e) => setUpiId(e.target.value)}
-                        placeholder="username@bank"
-                        className="form-edupay-input"
-                        required
-                      />
+                    <p style={{ fontSize: '0.8rem', color: '#9CA9B8', marginBottom: '10px', lineHeight: 1.5 }}>
+                      Click <strong>Pay via Razorpay</strong> below to select your Card, UPI app, Net Banking, or Wallet securely inside Razorpay’s encrypted popup.
+                    </p>
+                    <div style={{ fontSize: '0.75rem', color: '#CBD5E1', background: 'rgba(10, 10, 10, 0.55)', padding: '8px 10px', borderRadius: '6px', border: '1px solid rgba(200, 166, 70, 0.15)' }}>
+                      Test Mode: Domestic Visa <code style={{ color: '#D8B75C' }}>4100 2800 0000 1007</code> • RuPay <code style={{ color: '#D8B75C' }}>6527 6589 0000 1005</code> • UPI <code style={{ color: '#D8B75C' }}>success@razorpay</code>
                     </div>
+                  </div>
+                )}
 
-                    <div className="d-flex align-items-center gap-2 mt-2 mb-3" style={{ fontSize: '0.76rem', color: '#9CA9B8' }}>
-                      <ShieldCheck size={14} color="#34D399" />
-                      <span>Supports Google Pay, PhonePe, Paytm, BHIM, Cred & all UPI 2.0 apps</span>
-                    </div>
-
-                    <div className="d-flex flex-wrap gap-2">
-                      <button
-                        type="button"
-                        onClick={handleGenerateQr}
-                        disabled={qrLoading}
-                        className="btn-edupay-secondary btn-sm d-inline-flex align-items-center gap-2"
-                      >
-                        <QrCode size={15} />
-                        <span>{qrLoading ? 'Generating UPI QR...' : 'Generate Instant UPI QR'}</span>
-                      </button>
-                    </div>
-
-                    {qrData && (
-                      <div className="mt-3 p-3 rounded text-center" style={{ background: 'rgba(10, 10, 10, 0.75)', border: '1px solid rgba(200, 166, 70, 0.35)' }}>
+                {paymentMethod === 'UPI_QR' && (
+                  <div className="anim-fade-in p-3 rounded text-center" style={{ background: 'rgba(7, 24, 45, 0.7)', border: '1px solid rgba(200, 166, 70, 0.2)' }}>
+                    {qrData ? (
+                      <>
                         <div className="d-inline-block p-2 rounded bg-white mb-2">
-                          <img src={qrData.qrImageData} alt="Instant NPCI UPI QR" style={{ width: '180px', height: '180px', objectFit: 'contain' }} />
+                          <img src={qrData.qrImageData} alt="Instant NPCI UPI QR" style={{ width: '185px', height: '185px', objectFit: 'contain' }} />
                         </div>
-                        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.95rem', fontWeight: '700', color: '#D8B75C' }}>
+                        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '1rem', fontWeight: '700', color: '#D8B75C' }}>
                           ₹{Number(qrData.payableAmount || finalPayAmount).toLocaleString('en-IN')}
                         </div>
                         <div style={{ fontSize: '0.74rem', color: '#9CA9B8', marginBottom: '10px' }}>
-                          QR ID: {qrData.qrCodeId} • Status: <strong style={{ color: '#FFF' }}>{qrData.status}</strong>
+                          Scan with GPay, PhonePe, Paytm, or BHIM • Status: <strong style={{ color: '#FFF' }}>{qrData.status}</strong>
                         </div>
                         <div className="d-flex justify-content-center gap-2 flex-wrap">
+                          <button type="button" onClick={handleGenerateQr} disabled={qrLoading} className="btn-edupay-secondary btn-sm d-inline-flex align-items-center gap-1">
+                            <RefreshCw size={13} /> {qrLoading ? 'Refreshing...' : 'Regenerate'}
+                          </button>
                           <button type="button" onClick={handleCheckQrStatus} className="btn-edupay-secondary btn-sm d-inline-flex align-items-center gap-1">
-                            <RefreshCw size={13} /> Status
+                            <ShieldCheck size={13} /> Check Status
                           </button>
                           <button
                             type="button"
@@ -552,75 +525,23 @@ export const PaymentCheckoutPage = () => {
                             <Copy size={13} /> Copy URI
                           </button>
                         </div>
+                      </>
+                    ) : (
+                      <div className="py-2">
+                        <p style={{ fontSize: '0.82rem', color: '#9CA9B8', marginBottom: '12px' }}>
+                          Generate a live NPCI UPI QR code for <strong>₹{finalPayAmount.toLocaleString('en-IN')}</strong> to scan from any mobile UPI app.
+                        </p>
+                        <button
+                          type="button"
+                          onClick={handleGenerateQr}
+                          disabled={qrLoading || finalPayAmount <= 0}
+                          className="btn-edupay-secondary btn-sm d-inline-flex align-items-center gap-2"
+                        >
+                          <QrCode size={15} />
+                          <span>{qrLoading ? 'Generating UPI QR...' : `Generate QR for ₹${finalPayAmount.toLocaleString('en-IN')}`}</span>
+                        </button>
                       </div>
                     )}
-                  </div>
-                )}
-
-                {paymentMethod === 'CARD' && (
-                  <div className="anim-fade-in p-3 rounded" style={{ background: 'rgba(7, 24, 45, 0.7)', border: '1px solid rgba(200, 166, 70, 0.2)' }}>
-                    <div className="form-edupay-group">
-                      <label className="form-edupay-label">Card Number</label>
-                      <input
-                        type="text"
-                        value={cardNumber}
-                        onChange={(e) => setCardNumber(e.target.value)}
-                        className="form-edupay-input"
-                        placeholder="•••• •••• •••• ••••"
-                        required
-                      />
-                    </div>
-
-                    <div className="row g-3">
-                      <div className="col-6">
-                        <div className="form-edupay-group mb-0">
-                          <label className="form-edupay-label">Valid Thru</label>
-                          <input
-                            type="text"
-                            value={cardExpiry}
-                            onChange={(e) => setCardExpiry(e.target.value)}
-                            className="form-edupay-input"
-                            placeholder="MM/YY"
-                            required
-                          />
-                        </div>
-                      </div>
-                      <div className="col-6">
-                        <div className="form-edupay-group mb-0">
-                          <label className="form-edupay-label">CVV / CVC</label>
-                          <input
-                            type="password"
-                            maxLength={4}
-                            value={cardCvv}
-                            onChange={(e) => setCardCvv(e.target.value)}
-                            className="form-edupay-input"
-                            placeholder="•••"
-                            required
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {paymentMethod === 'NET BANKING' && (
-                  <div className="anim-fade-in p-3 rounded" style={{ background: 'rgba(7, 24, 45, 0.7)', border: '1px solid rgba(200, 166, 70, 0.2)' }}>
-                    <label className="form-edupay-label">Select Registered Bank</label>
-                    <select
-                      value={selectedBank}
-                      onChange={(e) => setSelectedBank(e.target.value)}
-                      className="form-edupay-select mb-3"
-                    >
-                      <option value="State Bank of India">State Bank of India (SBI)</option>
-                      <option value="HDFC Bank">HDFC Bank</option>
-                      <option value="ICICI Bank">ICICI Bank</option>
-                      <option value="Axis Bank">Axis Bank</option>
-                      <option value="Punjab National Bank">Punjab National Bank</option>
-                      <option value="Bank of Baroda">Bank of Baroda</option>
-                    </select>
-                    <div style={{ fontSize: '0.78rem', color: '#9CA9B8' }}>
-                      You will be securely routed through the institutional direct debit gateway.
-                    </div>
                   </div>
                 )}
               </div>
@@ -647,14 +568,14 @@ export const PaymentCheckoutPage = () => {
                 ) : (
                   <>
                     <Lock size={18} />
-                    <span>Confirm & Authorize ₹{finalPayAmount.toLocaleString('en-IN')}</span>
+                    <span>Pay ₹{finalPayAmount.toLocaleString('en-IN')} via Razorpay</span>
                   </>
                 )}
               </button>
 
               <div className="text-center" style={{ fontSize: '0.76rem', color: '#9CA9B8' }}>
                 <ShieldCheck size={14} color="#D8B75C" className="me-1 inline" />
-                Simulated Production Prototype • Generates valid immutable DBMS receipt record
+                Secured by Razorpay Checkout • Issues instant verified PDF receipt
               </div>
             </form>
           </div>
